@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Measured defects in the public search of ReBEC, a WHO ICTRP primary registry"
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [{ name = "Carlos Ulisses Flores", email = "c.ulisses@gmail.com" }]
+authors = [{ name = "Carlos Ulisses Flores" }]
 license = { text = "Apache-2.0 AND CC-BY-4.0" }
 
 [tool.ruff]
