@@ -446,10 +446,10 @@ def hashes(en: str, pt: str) -> list[dict]:
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         published = SUPERSEDED.get(label, {}).get("published_sha256")
         for edition, text in (("EN", en), ("PT", pt)):
-            if published and published in text:
-                continue  # the edition prints the published bytes; the errata supersedes them
-            if actual not in text:
-                printed = re.search(rf"`{re.escape(label)}`\s*\|\s*`([0-9a-f]{{64}})`", text)
+            printed = re.search(rf"`{re.escape(label)}`\s*\|\s*`([0-9a-f]{{64}})`", text)
+            if published and printed and printed.group(1) == published:
+                continue  # this row prints the published bytes; the errata supersedes them
+            if actual not in text or (published and not printed):
                 fail(
                     "hashes",
                     f"{edition}: {label} "

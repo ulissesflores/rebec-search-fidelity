@@ -114,9 +114,9 @@ def main() -> int:
     except Exception as exc:  # DNS, connection refused, timeout, unreadable config
         error = f"{type(exc).__name__}: {exc}"
 
-    valid = error is None and www_verified is not None
+    valid = error is None and www_verified is not None and bool(targets)
     widget_points_at_www = any(t.startswith(f"http://{WWW_HOST}") for t in targets)
-    certificate_covers_www = bool(www_verified)
+    certificate_covers_www = bool(www_verified)  # only read when ``valid``: a handshake ran
     holds = valid and widget_points_at_www and not certificate_covers_www
 
     report = {

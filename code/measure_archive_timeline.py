@@ -33,6 +33,7 @@ import json
 import sys
 import urllib.parse
 import urllib.request
+from email.utils import parsedate_to_datetime
 
 from measurement import add_out_argument, report_outcome, write_report
 
@@ -99,10 +100,11 @@ def snapshot(timestamp: str, term: str) -> dict:
         body = r.read()
     if final_url != expected_url:
         raise ValueError(f"the archive redirected {timestamp} to {final_url}, not the capture")
-    if memento:
-        real = dt.datetime.strptime(memento, "%a, %d %b %Y %H:%M:%S %Z").strftime("%Y%m%d%H%M%S")
-        if real != timestamp:
-            raise ValueError(f"capture {timestamp} carries Memento-Datetime {memento}")
+    if not memento:
+        raise ValueError(f"capture {timestamp} carries no Memento-Datetime header")
+    real = parsedate_to_datetime(memento).astimezone(dt.UTC).strftime("%Y%m%d%H%M%S")
+    if real != timestamp:
+        raise ValueError(f"capture {timestamp} carries Memento-Datetime {memento}")
     if body[:2] == b"\x1f\x8b":  # the archive returns the body as it stored it
         body = gzip.decompress(body)
     text = body.decode("utf-8", "replace").lower()
