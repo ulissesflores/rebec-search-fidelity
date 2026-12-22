@@ -1,0 +1,20 @@
+{
+  "bytes": 69877,
+  "distinct_bodies": 1,
+  "terms": 6,
+  "records": {
+    "dengue": 17,
+    "diabetes": 1452,
+    "prion": 1,
+    "Creutzfeldt": 0,
+    "Jakob": 0,
+    "priônica": 0
+  },
+  "total_records": 9629,
+  "db_dengue": 17,
+  "found_dengue": 14,
+  "months": 11,
+  "repaired": 1,
+  "defects": 3,
+  "tls_measured": "2026-09-04"
+}
