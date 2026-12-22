@@ -6,7 +6,7 @@ This artifact separates what can be re-derived from what can only be preserved.
 
 | Seal | What it covers | What the seal proves |
 |---|---|---|
-| **Frozen evidence** | `data/raw/`, `output/a1-*.json` | The captures were **not altered** since capture. It does **not** prove they can be reproduced. |
+| **Frozen evidence** | `data/raw/`, `data/derived/`, the measurement JSONs in `output/` | The files still match the digests in the seal. The seal is public and can be rebuilt after a change, so it shows consistency with a published root, not that nothing changed since capture. It does **not** prove the measurements can be reproduced. |
 | **Reproducible derivation** | `output/figures/`, every number in the report | Given the frozen captures and this code, the figures regenerate **byte-identically** and every published number recomputes. |
 
 Both fold into one `artifact_root` (`PROVENANCE.json`), a SHA-256 Merkle-per-stage
@@ -62,6 +62,20 @@ Expect drift and read it correctly:
   The report states the date; `output/downstream-mentions.json` seals it.
 - **The interface's own result estimate is unstable** ("approximately 38", then
   "approximately 20", same query). That is why recall is computed over identifier sets.
+
+## What was not preserved
+
+- The six August public-search response bodies: only their size, MD5 and SHA-256 are kept
+  (`output/public-search-vs-database.json`), so the byte identity is a recorded result, not something a reader
+  can recompute from the bodies.
+- The raw API response for `dengue` and the run-level exports of the browser enumeration: the 17 database
+  identifiers and the 16 public-search identifiers are kept as consolidated sets (`data/derived/`), an author
+  record of two runs that agreed.
+- The original compressed payloads and headers of the Wayback captures: the files in `data/raw/wayback/` are
+  decoded bodies, and their SHA-1 does not match the CDX digest for the later captures.
+
+The documents under `docs/paper/` are sealed and say more than these limits allow in places; the README states
+the narrower reading ([ADR 0003](docs/adr/0003-scope-of-the-claims-and-what-the-seal-covers.md)).
 
 ## Environment
 

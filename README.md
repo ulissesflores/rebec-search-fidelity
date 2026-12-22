@@ -1,63 +1,89 @@
 <div align="center">
 
-# When a trial registry outsources its own search
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
+  <img alt="rebec-search-fidelity: six different search terms returned one byte-identical page of 69,877 bytes; for dengue the registry database holds 17 trials and the public search surfaces 14." src="assets/brand/banner-en-light.svg" width="100%">
+</picture>
 
-**A WHO ICTRP primary registry serves a search interface that never queries its own database — and fails in ways the person searching cannot see.**
+**On 2026-08-25 the public search of ReBEC, a WHO ICTRP primary registry, answered six different queries with the same byte-identical page, and surfaced 14 of the 17 trials that the registry's own data endpoint returns for `dengue`. This repository holds the instruments, the frozen captures and the sealed numbers.**
+
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22102596.svg)](https://doi.org/10.5281/zenodo.22102596)
 [![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSES/Apache-2.0.txt)
 [![License: CC BY 4.0](https://img.shields.io/badge/paper-CC--BY--4.0-blue)](LICENSES/CC-BY-4.0.txt)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
-[![tests](https://img.shields.io/badge/tests-17_passing-brightgreen)](tests/)
+[![tests](https://img.shields.io/badge/tests-23_passing-brightgreen)](tests/)
 [![reproducible](https://img.shields.io/badge/reproducible-SHA--256_chain-brightgreen)](PROVENANCE.json)
 
 </div>
 
 > [!IMPORTANT]
-> **Finding.** The public search of ReBEC (`ensaiosclinicos.gov.br`) is a Google Custom Search over
-> the website's pages, executed in the visitor's browser — not a query against the registry's 9,629
-> records. The defects below are not three independent faults: **(2)** and **(3)** are what that
-> single decision produces, and **(1)** is where it meets a separate certificate configuration. All
-> were measured on **2026-08-25 (UTC)**:
-> **(1)** the search box on the registry's own home page sends the visitor to a hostname the site's
-> TLS certificate does not cover, so in current Chrome the search ends on a security interstitial;
-> **(2)** the served response does not vary with the query string — six different terms returned
-> HTTP 200 with a single byte-identical body of **69,877 bytes**, so every client that does not run
-> JavaScript, **web archives included**, receives a search page that never filters;
-> **(3)** for `dengue` the database holds **17** trials and the public search surfaces **14**
-> (**recall 14/17**), two of the omissions being attributable index failures.
-> Internet Archive captures place defect 2 on **2025-09-23**, **11 months** before our measurement —
-> two measured points, not a continuous series.
+> **Result, as dated observations.** On **2026-08-25** (UTC): **(1)** the search box on the registry's home page sent
+> the visitor to a hostname that the TLS certificate then served did not cover, so current Chrome ended on a security
+> interstitial; **(2)** six different terms returned HTTP 200 with a single byte-identical body of **69,877 bytes**, while
+> the registry's data endpoint reported 17, 1,452, 1, 0, 0 and 0 records of 9,629 for them; **(3)** for
+> `dengue` the data endpoint returned **17** trials (a September re-measurement recorded 18) and the public search surfaced **14** of them (recall 14/17, one
+> term, relative to that endpoint). Internet Archive captures of three different queries on **2025-09-23** are also
+> byte-identical, **336 days** before: two measured points, not a continuous series.
+>
+> **Status at the last measurement (2026-09-04).** Defect 1 had a known repair: hostname verification of the
+> `www` host succeeded on 2026-09-04, and the certificate-transparency record lists a certificate valid from 2026-08-25
+> (the two records do not carry a shared serial number). Defect 2 still held (six terms, one body of
+> 71,162 bytes). Recall was not measured again. The state of the registry today is not asserted here.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
+  <img alt="69,877 bytes, the same page for all six terms; 14/17 dengue trials found by the public search; 11 months between the two measured points; 1 of 3 defects with a known repair." src="assets/brand/cards-en-light.svg" width="100%">
+</picture>
 
 ## The report
 
-- **[English](docs/paper/MANUSCRIPT-en.md)** — version of record.
-- **[Português](docs/paper/MANUSCRITO-pt-BR.md)** — tradução integral, mesmo depósito, mesmo DOI.
+- **[English](docs/paper/MANUSCRIPT-en.md)**: version of record.
+- **[Português](docs/paper/MANUSCRITO-pt-BR.md)**: full translation, same deposit, same DOI.
 
-Both are deposited together. Where they diverge, the English governs.
+Both are deposited together; where they diverge, the English governs. They are sealed, and in places they say more than
+the preserved evidence shows: this page gives the narrower reading, and
+[ADR 0003](docs/adr/0003-scope-of-the-claims-and-what-the-seal-covers.md) lists the differences.
+
+![Terminal: the integrity check of the sealed chain, then the test suite](assets/demo/verify-light.gif#gh-light-mode-only)
+![Terminal: the integrity check of the sealed chain, then the test suite](assets/demo/verify-dark.gif#gh-dark-mode-only)
+
+## How to read these numbers
+
+| Observation | What it is | What it is not |
+|---|---|---|
+| One body for six terms | Six requests, one date, one client configuration; the size, MD5 and SHA-256 of each body are recorded and equal | A statement about every client, every query or every day. The bodies themselves were not kept |
+| The page is a Google Custom Search element | Read from archived HTML and the widget's script (`data/raw/cse.js`) | Evidence about everything the server does: no network trace is preserved, so where the displayed results come from is not established |
+| Recall 14/17 | Intersection of two identifier sets for **one term**, relative to what the data endpoint returned | Relevance. Neither side is an adjudicated standard; two public-only results (16 public, 14 shared) are reported separately |
+| Why 3 trials are missing | The manuscript attributes two to index failures and one to a field not shown | An established mechanism: no index diagnostics or result listings are preserved |
+| 336 days between two captures | Two measured dates | Continuous duration: intermittent behaviour or separate incidents are not excluded |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-en-dark.svg">
+  <img alt="Size of the public search page by term: 69,877 bytes for all six terms, while the registry database holds 17, 1,452, 1, 0, 0 and 0 records for them." src="assets/brand/chart-en-light.svg" width="100%">
+</picture>
 
 ## What this contributes
 
-1. **A measurement nobody had made.** Registry practice has been studied for adherence and
-   completeness. This asks a different question — *does the registry's own search return what its
-   database holds?* — and answers it with numbers rather than impression.
-2. **A protocol that transfers.** Every measurement pairs a term of interest with a **positive
-   control**, and tests whether the response body is **identical across different queries**. Two
-   cheap arms that together separate "there is nothing" from "the search did not run". The same
-   protocol runs against any registry.
-3. **A finding built to expire.** The instruments exit non-zero the day the search starts filtering.
-   If ReBEC repairs this, the repair — not this report — becomes the outcome of record.
+1. **A question measured with numbers.** Registry practice has been studied for adherence and completeness. This asks a
+   different one: does the registry's public search return what its data endpoint holds? It answers for one registry,
+   two dates, and one term for recall.
+2. **A protocol that transfers.** The measurements pair a term of interest with a **positive control** and test whether
+   the response body is **identical across different queries**: two cheap checks that tell an empty answer from an
+   answer that ignores the query. The approach applies to other registries; the released code targets ReBEC.
+3. **A finding built to expire.** The instruments are written to exit non-zero when the responses stop being identical.
+   If ReBEC repairs the search, the repair, not this report, becomes the outcome of record. Defect 1 already has a recorded repair.
 
 ## At a glance
 
 | | |
 |---|---|
-| Object | `ensaiosclinicos.gov.br` — ReBEC, WHO ICTRP primary registry |
-| Measured | 2026-08-25 (live) · 2025-09-23 (Internet Archive) |
-| Routes | 5 independent: served HTML · real browser · DNS/TLS · published widget config · third-party archive |
-| Recall | 14/17 for `dengue`, by identifier set — never by the interface's own estimate |
-| Duration | >= 11 months; start date unknown and unrecoverable |
-| Claims about intent | none |
+| Object | `ensaiosclinicos.gov.br`: ReBEC, WHO ICTRP primary registry |
+| Measured | 2026-08-25 (live), 2025-09-23 (Internet Archive), 2026-09-04 (repair status) |
+| Routes | 5: served HTML, real browser, DNS/TLS, published widget configuration, third-party archive |
+| Recall | 14/17 for `dengue`, by identifier set, never by the interface's own estimate |
+| Not claimed | intent, negligence, fault, or any statement about the registry's records |
 
 ## Quick start
 
@@ -79,19 +105,14 @@ CHAIN INTACT
 
 Replication complete: figures regenerated byte-identically, every published number
 tied to the frozen data, provenance verified.
-
-=== ruff format --check . && ruff check .
-14 files already formatted
-All checks passed!
 ```
 
-No network, no plotting stack, under a minute.
+No network, no plotting stack, under a minute. `run_all.py` runs the report's `tests/`; the picture tests run with
+`python -m pytest assets/brand`.
 
-## Results
+## Results (2026-08-25)
 
-### Defect 2 — the served response does not vary with the query
-
-| Term | Public search: HTTP | Body (bytes) | Body SHA-256 | Database records (of 9,629) |
+| Term | Public search: HTTP | Body (bytes) | Body SHA-256 | Data endpoint records (of 9,629) |
 |---|---|---|---|---|
 | `dengue` | 200 | 69,877 | `bbf0281…f47946` | 17 |
 | `diabetes` | 200 | 69,877 | `bbf0281…f47946` | 1,452 |
@@ -100,32 +121,29 @@ No network, no plotting stack, under a minute.
 | `Jakob` | 200 | 69,877 | `bbf0281…f47946` | 0 |
 | `priônica` | 200 | 69,877 | `bbf0281…f47946` | 0 |
 
-The left three columns do not vary; the right one does. That contrast is the defect.
-
-### Defect 1 — the registry's own search box ends on a security warning
+The three body columns do not vary; the last column does. That contrast is defect 2. Defect 1 is the chain of five
+measured links between the search box and the interstitial:
 
 ![The five measured links between the registry's search box and a browser security interstitial](output/figures/fig1-defect1-chain.svg)
 
 ## What is and isn't claimed
 
-**Claimed.** Three observable properties of a public system on a stated date, each measured by a
-released instrument, most by two independent routes — and subordinate to one decision, not three
-independent faults.
+**Claimed.** Three observable properties of a public system on stated dates, each measured by a released instrument
+(the browser enumeration behind the recall was done by hand), most by two routes, and subordinate to one observation: the public search page is a client-side search element that
+returned the same page for different queries.
 
-**Not claimed.** No intent, negligence or fault. Not that ReBEC's *records* are incomplete — the
-database answered every query put to it. Not that the search is unusable: on the canonical host, in
-a browser, it works. Not that the search never worked — the start date is unrecoverable. Not any
-claim about by which route people reach ReBEC's records: the WHO ICTRP portal carries the same
-records and was not measured. Defect 1 is
-not generalised beyond current Chrome, and the report does **not** determine which of two mechanisms
-performs the `http`→`https` upgrade; that attribution is left open, in the direction that makes the
-claim conservative.
+**Not claimed.** No intent, negligence or fault. Not that ReBEC's *records* are incomplete: the data endpoint answered
+every query put to it. Not that the search is unusable: on the canonical host, in the measured browser session, it worked. Not that it
+never worked: the start date was not established. Not how people reach ReBEC's records: the WHO ICTRP portal is said to
+carry the same records, and that was not measured. Not where the displayed results come from, nor why three trials were missing. Defect
+1 is not generalised beyond current Chrome, and which of two mechanisms performs the `http` to `https` upgrade is left
+open.
 
-**Frozen.** The captures under `data/raw/` and the sealed JSONs under `output/` are evidence, not
-functions. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the two-seals contract.
+**Not preserved.** The six August response bodies (sizes and digests only), the raw `dengue` API response and the
+run-level browser exports (consolidated identifier sets only), and the original compressed payloads of the Wayback
+captures. See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
-**One term.** Recall was measured for `dengue` (17 records). It does not scale by this route: the
-search element returns at most about a hundred results. The strong number comes from a small case.
+**Frozen.** The captures under `data/raw/` and the sealed JSONs under `output/` are evidence, not functions.
 
 ## Integrity
 
@@ -137,29 +155,32 @@ python scripts/verify_chain.py     # exit 0 = intact, exit 1 = a sealed byte cha
 artifact_root = f8cfa7b1014571c1b6dd4dfedd1c7e1d0a5d15bba697e2ed261386faf581ba04
 ```
 
-A SHA-256 Merkle-per-stage left-fold chain over code, raw captures, sealed results, figures and
-paper. The root is environment-independent, so any reviewer on any machine recomputes the same
-value. The figures are folded **into** the root — they are pure-stdlib SVG with no plotting library,
-so they regenerate byte-identically, and [a test asserts it](tests/test_determinism.py).
+A SHA-256 Merkle-per-stage left-fold chain over code, captures, sealed results, figures and the manuscripts. The root is
+environment-independent, so any reviewer recomputes the same value; the figures are folded into it and regenerate
+byte-identically ([a test asserts it](tests/test_determinism.py)). The chain is public and can be rebuilt after a
+change: it shows consistency with a published root, not absence of alteration since capture.
 
 ## Layout
 
 ```text
-code/            the four released instruments plus the quality gate
+code/            the released instruments plus the quality gate
 scripts/         provenance chain: build, verify, hash utilities
 tests/           every published number as an assertion; figure determinism
-data/raw/        frozen captures: cse.js, the API contract, Wayback bodies
-data/derived/    identifier sets computed from those captures
+assets/brand/    the pictures of this page, drawn from the sealed JSONs, and their 6 tests
+assets/demo/     the terminal recordings (vhs tapes and GIFs)
+data/raw/        frozen captures: cse.js, the API contract, one API hit, Wayback bodies
+data/derived/    consolidated identifier sets: measurement records, not rebuilt from the captures
 output/          sealed measurement JSONs and figures/
 docs/paper/      both editions, the calibration frozen before scoring, the audit
 docs/evidence/   the browser session, the archive timeline, the superseded first framing
+docs/adr/        architecture decision records
 PROVENANCE.json  the seal
 ```
 
 ## Author
 
-**Carlos Ulisses Flores** — CTO and Chief Researcher, Codex Hash Research Laboratory ·
-MSc candidate in Artificial Intelligence, American Global Tech University
+**Carlos Ulisses Flores** — CTO and Chief Researcher, Codex Hash Research Laboratory;
+MSc candidate in Artificial Intelligence, American Global Tech University.
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational)](https://ulissesflores.com)
@@ -169,10 +190,9 @@ No funding. No competing interests. No relationship of any kind with ReBEC, Fioc
 
 ## Citation
 
-Cite the **concept DOI** [`10.5281/zenodo.22102596`](https://doi.org/10.5281/zenodo.22102596) to mean the work as such, and
-the **version DOI** of the release you actually read to mean the exact bytes; every version has its
-own, listed under the concept record (1.0.0 is `10.5281/zenodo.22102597`). `artifact_root` above
-binds those bytes.
+Cite the **concept DOI** [`10.5281/zenodo.22102596`](https://doi.org/10.5281/zenodo.22102596) to mean the work as such,
+and the **version DOI** of the release you actually read to mean the exact bytes; every version has its own, listed
+under the concept record (1.0.0 is `10.5281/zenodo.22102597`). `artifact_root` above covers the sealed files of that release.
 
 ```bibtex
 @misc{flores2026rebec,
@@ -186,9 +206,11 @@ binds those bytes.
 }
 ```
 
-Machine-readable metadata: [`CITATION.cff`](CITATION.cff), [`codemeta.json`](codemeta.json).
+Machine-readable metadata: [`CITATION.cff`](CITATION.cff), [`codemeta.json`](codemeta.json). How to contribute:
+[`CONTRIBUTING.md`](CONTRIBUTING.md); conduct: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md); security:
+[`SECURITY.md`](SECURITY.md).
 
 ## License
 
-Code Apache-2.0 · paper, figures and documentation CC-BY-4.0 · see [`NOTICE`](NOTICE) for the split
-and for the status of the third-party captures redistributed as evidence.
+Code Apache-2.0 · paper, figures and documentation CC-BY-4.0 · see [`NOTICE`](NOTICE) for the split and for the status
+of the third-party captures redistributed as evidence.
