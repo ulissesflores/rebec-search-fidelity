@@ -34,11 +34,14 @@
 > **Status at the last measurement (2026-09-04).** Defect 1 had a known repair: hostname verification of the
 > `www` host succeeded on 2026-09-04, and the certificate-transparency record lists a certificate valid from 2026-08-25
 > (the two records do not carry a shared serial number). Defect 2 still held (six terms, one body of
-> 71,162 bytes). Recall was not measured again. The state of the registry today is not asserted here.
+> 71,162 bytes). Recall was not measured again. The state of the registry on 2026-12-22 is in the note below.
+
+> [!NOTE]
+> **The registry on 2026-12-22 (observed after this report; not part of it).** This report describes what was measured on 2026-08-25 (and the repair status of 2026-09-04); today the registry is in better shape than the report describes. Seen in a real browser on 2026-12-22, 18:06-18:07 (GMT-3): the address the report measured (`/search/query/simple`) answers "404 Page Not Found"; a new page, `/busca`, filters (`dengue` about 35-36 results, `diabetes` about 1,820, `Creutzfeldt` none). For `dengue` the data endpoint held **18** trials (the 17 of August plus RBR-10zsdjr9) and the new page found **17 of the 18**; of the 17 of this report it found 16 (the old page found 14). The one it missed, RBR-5vpyh4, is a Covid-19 trial whose page does not contain the word "dengue"; searching by its code finds it. One term, one day, counts approximate (Google's). Coverage over other terms was not measured; this note does not say what changed, why or when, and does not call defect 2 repaired.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="69,877 bytes, the same page for all six terms; 14/17 dengue trials found by the public search; 11 months between the two measured points; 1 of 3 defects with a known repair." src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="69,877 bytes, the same page for all six terms; 14/17 dengue trials found by the public search; 11 months between the two measured points; 1 of 3 defects with a known repair (as of 2026-09-04)." src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 ## The report
