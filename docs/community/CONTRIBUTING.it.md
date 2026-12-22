@@ -14,6 +14,7 @@ Grazie per aver dato un'occhiata. Questo è un repository di ricerca i cui numer
 ```bash
 python -m pip install -r requirements.txt   # Python 3.11 or 3.12
 python run_all.py
+python -m pytest tests -q   # the tests alone
 pip install ruff interrogate   # only for the lint step of the gate
 ```
 
@@ -30,7 +31,7 @@ interrogate -f 100 code scripts tests run_all.py
 
 ## Regole
 
-1. **Ogni numero pubblicato è verificato da un test.** Se un numero cambia, cambia il test e spiega il motivo nella pull request.
+1. **Ogni numero pubblicato è verificato da un test.** Se un numero cambia, cambia il test e spiega il motivo nella pull request. Una funzionalità nuova (uno script, un controllo, una figura) arriva con un test in `tests/`, aggiunto nella stessa pull request; la CI esegue la suite a ogni pull request.
 2. **Non modificare mai un file congelato.** Congelati: `data/raw/`, `data/derived/`, `output/`, `PROVENANCE.json`, `runs/`, `docs/paper/`. Pubblica ogni correzione in un'errata corrige datata o in una nuova versione, senza modificare l'originale.
 3. **Controlla il sigillo prima e dopo la tua modifica** con `python scripts/verify_chain.py`. File sotto il sigillo: 35, registrati in `runs/20260904T205437Z/chain.json`. Sotto il sigillo: `data/raw/`, `data/derived/`, `output/`. Congelati solo da questa regola, quindi una modifica lì non farebbe fallire il controllo: `PROVENANCE.json` (file sigillati: 0 su 1), `runs/` (file sigillati: 0 su 12), `docs/paper/` (file sigillati: 3 su 4); `.github/` e i file della comunità ne restano fuori; se un file sigillato deve cambiare, dillo nella pull request, perché richiede un nuovo sigillo e una nuova versione.
 4. **Nessun dato privato.** Nessun percorso personale, token o indirizzo e-mail privato; l'unica eccezione sono i metadati pubblici dell'autore.

@@ -9,6 +9,7 @@ Thank you for looking. This is a research repository whose published numbers are
 ```bash
 python -m pip install -r requirements.txt   # Python 3.11 or 3.12
 python run_all.py
+python -m pytest tests -q   # the tests alone
 pip install ruff interrogate   # only for the lint step of the gate
 ```
 
@@ -25,7 +26,7 @@ interrogate -f 100 code scripts tests run_all.py
 
 ## Rules
 
-1. **Every published number is asserted by a test.** If a number changes, change the test and say why in the pull request.
+1. **Every published number is asserted by a test.** If a number changes, change the test and say why in the pull request. New functionality (a script, a check, a figure) comes with a test in `tests/`, added in the same pull request; the CI runs the suite on every pull request.
 2. **Never edit a frozen file.** Frozen: `data/raw/`, `data/derived/`, `output/`, `PROVENANCE.json`, `runs/`, `docs/paper/`. A correction goes in a dated erratum or a new version, never in place.
 3. **Check the seal before and after your change** with `python scripts/verify_chain.py`. Files under the seal: 35, recorded in `runs/20260904T205437Z/chain.json`. Under the seal: `data/raw/`, `data/derived/`, `output/`. Frozen by this rule only, so a change there would not make the check fail: `PROVENANCE.json` (files sealed: 0 of 1), `runs/` (files sealed: 0 of 12), `docs/paper/` (files sealed: 3 of 4); `.github/` and the community files are outside it; if a sealed file must change, say so in the pull request, because it needs a new seal and a new version.
 4. **No private data.** No personal paths, tokens or private e-mail addresses; the author's public metadata is the only exception.

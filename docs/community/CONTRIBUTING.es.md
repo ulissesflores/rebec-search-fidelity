@@ -14,6 +14,7 @@ Gracias por tu interés. Este es un repositorio de investigación cuyos números
 ```bash
 python -m pip install -r requirements.txt   # Python 3.11 or 3.12
 python run_all.py
+python -m pytest tests -q   # the tests alone
 pip install ruff interrogate   # only for the lint step of the gate
 ```
 
@@ -30,7 +31,7 @@ interrogate -f 100 code scripts tests run_all.py
 
 ## Reglas
 
-1. **Cada número publicado se verifica mediante una prueba.** Si un número cambia, cambia la prueba y explica el motivo en el pull request.
+1. **Cada número publicado se verifica mediante una prueba.** Si un número cambia, cambia la prueba y explica el motivo en el pull request. Una funcionalidad nueva (un script, una verificación, una figura) llega con una prueba en `tests/`, añadida en el mismo pull request; el CI ejecuta la suite en cada pull request.
 2. **Nunca edites un archivo congelado.** Congelados: `data/raw/`, `data/derived/`, `output/`, `PROVENANCE.json`, `runs/`, `docs/paper/`. Publica cualquier corrección en una fe de erratas con fecha o en una nueva versión, sin modificar el original.
 3. **Comprueba el sello antes y después de tu cambio** con `python scripts/verify_chain.py`. Archivos bajo el sello: 35, registrados en `runs/20260904T205437Z/chain.json`. Bajo el sello: `data/raw/`, `data/derived/`, `output/`. Congelados solo por esta regla, así que un cambio ahí no haría fallar la comprobación: `PROVENANCE.json` (archivos sellados: 0 de 1), `runs/` (archivos sellados: 0 de 12), `docs/paper/` (archivos sellados: 3 de 4); `.github/` y los archivos de la comunidad quedan fuera de él; si un archivo sellado debe cambiar, dilo en el pull request, porque exige un sello nuevo y una versión nueva.
 4. **Ningún dato privado.** Ninguna ruta personal, token ni correo electrónico privado; la única excepción son los metadatos públicos del autor.
