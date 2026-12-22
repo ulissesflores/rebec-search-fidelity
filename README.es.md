@@ -35,11 +35,14 @@
 > **Estado en la última medición (2026-09-04).** El defecto 1 tenía una reparación conocida: la verificación del nombre
 > de host de `www` se completó correctamente el 2026-09-04, y el registro de transparencia de certificados lista un
 > certificado válido desde el 2026-08-25 (los dos registros no comparten número de serie). El defecto 2 seguía vigente (seis términos,
-> un cuerpo de 71.162 bytes). El recall no se midió de nuevo. El estado actual del registro no se afirma aquí.
+> un cuerpo de 71.162 bytes). El recall no se midió de nuevo. El estado del registro el 2026-12-22 está en la nota de abajo.
+
+> [!NOTE]
+> **El registro el 2026-12-22 (observado después de este informe; no forma parte de él).** Este informe describe lo medido el 2026-08-25 (y el estado de la reparación el 2026-09-04); hoy el registro está mejor de lo que el informe describe. Visto en un navegador real el 2026-12-22, 18:06-18:07 (GMT-3): la dirección que midió el informe (`/search/query/simple`) responde "404 Page Not Found"; una página nueva, `/busca`, filtra (`dengue` unos 35-36 resultados, `diabetes` unos 1.820, `Creutzfeldt` ninguno). Para `dengue` el endpoint de datos tenía **18** ensayos (los 17 de agosto más RBR-10zsdjr9) y la página nueva encontró **17 de los 18**; de los 17 de este informe encontró 16 (la página antigua encontraba 14). El que faltó, RBR-5vpyh4, es un ensayo de Covid-19 cuya página no contiene la palabra "dengue"; buscando por su código aparece. Un término, un día, recuentos aproximados (de Google). La cobertura en otros términos no se midió; esta nota no dice qué cambió, por qué ni cuándo, y no llama reparado al defecto 2.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="69.877 bytes, la misma página para los seis términos; 14/17 ensayos de dengue hallados por la búsqueda pública; 11 meses entre los dos puntos medidos; 1 de 3 defectos con reparación conocida." src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="69.877 bytes, la misma página para los seis términos; 14/17 ensayos de dengue hallados por la búsqueda pública; 11 meses entre los dos puntos medidos; 1 de 3 defectos con reparación conocida (a 2026-09-04)." src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 ## El informe

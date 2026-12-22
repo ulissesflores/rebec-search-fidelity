@@ -35,11 +35,14 @@
 > **Stato all'ultima misura (2026-09-04).** Il difetto 1 aveva una riparazione nota: la verifica del nome host di `www`
 > ha avuto esito positivo il 2026-09-04, e il registro di trasparenza dei certificati elenca un certificato valido dal
 > 2026-08-25 (i due registri non condividono un numero di serie). Il difetto 2 valeva ancora (sei termini, un corpo di 71.162
-> byte). Il recall non è stato misurato di nuovo. Lo stato attuale del registro non è affermato qui.
+> byte). Il recall non è stato misurato di nuovo. Lo stato del registro al 2026-12-22 è nella nota qui sotto.
+
+> [!NOTE]
+> **Il registro al 2026-12-22 (osservato dopo questo rapporto; non ne fa parte).** Questo rapporto descrive ciò che è stato misurato il 2026-08-25 (e lo stato della riparazione al 2026-09-04); oggi il registro sta meglio di come il rapporto lo descrive. Visto in un browser reale il 2026-12-22, 18:06-18:07 (GMT-3): l'indirizzo misurato dal rapporto (`/search/query/simple`) risponde "404 Page Not Found"; una pagina nuova, `/busca`, filtra (`dengue` circa 35-36 risultati, `diabetes` circa 1.820, `Creutzfeldt` nessuno). Per `dengue` l'endpoint dei dati conteneva **18** studi (i 17 di agosto più RBR-10zsdjr9) e la pagina nuova ne ha trovati **17 su 18**; dei 17 di questo rapporto ne ha trovati 16 (la pagina vecchia ne trovava 14). Quello mancante, RBR-5vpyh4, è uno studio sul Covid-19 la cui pagina non contiene la parola "dengue"; cercando per codice compare. Un termine, un giorno, conteggi approssimativi (di Google). La copertura su altri termini non è stata misurata; questa nota non dice cosa sia cambiato, perché né quando, e non definisce riparato il difetto 2.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="69.877 byte, la stessa pagina per tutti e sei i termini; 14/17 studi sulla dengue trovati dalla ricerca pubblica; 11 mesi tra i due punti misurati; 1 difetto su 3 con riparazione nota." src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="69.877 byte, la stessa pagina per tutti e sei i termini; 14/17 studi sulla dengue trovati dalla ricerca pubblica; 11 mesi tra i due punti misurati; 1 difetto su 3 con riparazione nota (al 2026-09-04)." src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 ## Il rapporto

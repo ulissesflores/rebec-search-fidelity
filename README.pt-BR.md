@@ -35,11 +35,14 @@
 > **Estado na última medição (2026-09-04).** O defeito 1 tinha reparo conhecido: a verificação de nome de host do
 > `www` foi bem-sucedida em 2026-09-04, e o registro de transparência de certificados lista um certificado válido desde
 > 2026-08-25 (os dois registros não trazem um número de série em comum). O defeito 2 seguia valendo (seis termos, um corpo de
-> 71.162 bytes). O recall não foi medido de novo. O estado do registro hoje não é afirmado aqui.
+> 71.162 bytes). O recall não foi medido de novo. O estado do registro em 2026-12-22 está na nota abaixo.
+
+> [!NOTE]
+> **O registro em 2026-12-22 (observado depois deste relatório; não faz parte dele).** Este relatório descreve o que foi medido em 2026-08-25 (e o estado do reparo em 2026-09-04); hoje o registro está melhor do que o relatório descreve. Visto num navegador real em 2026-12-22, 18:06-18:07 (GMT-3): o endereço que o relatório mediu (`/search/query/simple`) responde "404 Page Not Found"; uma página nova, `/busca`, filtra (`dengue` cerca de 35-36 resultados, `diabetes` cerca de 1.820, `Creutzfeldt` nenhum). Para `dengue` o endpoint de dados tinha **18** ensaios (os 17 de agosto mais RBR-10zsdjr9) e a página nova achou **17 dos 18**; dos 17 deste relatório achou 16 (a página antiga achava 14). O que faltou, RBR-5vpyh4, é um ensaio de Covid-19 cuja página não contém a palavra "dengue"; buscando pelo código ele aparece. Um termo, um dia, contagens aproximadas (do Google). A cobertura em outros termos não foi medida; esta nota não diz o que mudou, por quê nem quando, e não chama o defeito 2 de consertado.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="69.877 bytes, a mesma página para os seis termos; 14/17 ensaios de dengue achados pela busca pública; 11 meses entre os dois pontos medidos; 1 de 3 defeitos com reparo conhecido." src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="69.877 bytes, a mesma página para os seis termos; 14/17 ensaios de dengue achados pela busca pública; 11 meses entre os dois pontos medidos; 1 de 3 defeitos com reparo conhecido (em 2026-09-04)." src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 ## O relatório
