@@ -1,0 +1,14 @@
+{
+  "note": "Files whose published bytes (the hashes printed in section 6 of both editions) were superseded by the errata of 2026-12-22; the disk holds the corrected version. See ERRATA.md.",
+  "superseded": {
+    "code/measure_public_search.py": {
+      "published_sha256": "51f71c08846b295fcae1393103b095a26abede10e8fae31173df655d68cc61fa"
+    },
+    "code/measure_defect1_tls.py": {
+      "published_sha256": "45128a754b967d02a98dec4f64d2427b5f11f487b2c315aff43cde8924c76439"
+    },
+    "code/measure_archive_timeline.py": {
+      "published_sha256": "68a1b94bb76d702ba133258beba3d17e6ebb4730a7c9353ab02b4f64aaa6b5c2"
+    }
+  }
+}

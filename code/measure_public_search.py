@@ -109,6 +109,11 @@ def fetch(url: str, params: dict, attempts: int = 3) -> tuple[int | None, bytes]
     return None, b""
 
 
+def is_answer(status: int | None) -> bool:
+    """Whether an HTTP status means the endpoint actually ran the request (2xx)."""
+    return status is not None and 200 <= status < 300
+
+
 def digest(body: bytes) -> dict:
     """Size and both digests of a response body, so a reader can re-verify it."""
     return {
@@ -164,7 +169,10 @@ def main() -> int:
             "parameter": "q",
             "recordsFiltered": parsed.get("recordsFiltered"),
             "recordsTotal": parsed.get("recordsTotal"),
-            "returns_whole_database": parsed.get("recordsFiltered") == parsed.get("recordsTotal"),
+            "returns_whole_database": (
+                isinstance(parsed.get("recordsFiltered"), int)
+                and parsed.get("recordsFiltered") == parsed.get("recordsTotal")
+            ),
         }
     except Exception:
         out["unrecognised_parameter"] = {"parameter": "q", "error": "non-JSON response"}
@@ -173,11 +181,14 @@ def main() -> int:
     # registry: a request that never completed, or a positive control that comes
     # back empty, means the measurement did not happen. Reporting that as
     # "the finding no longer holds" would commit the very confusion of §2.1.
+    # Not only "never completed": an HTTP 403 (client blocked), 429 (rate limited) or
+    # 5xx (server down) is an answer from the door, not from the search, and says
+    # nothing about whether the search filters.
     unreachable = sorted(
         t
         for section in ("public_search", "registry_database")
         for t, v in out[section].items()
-        if v["http"] is None
+        if not is_answer(v["http"])
     )
     controls = {t: filtered.get(t) for t in ("dengue", "diabetes")}
     controls_have_records = all(isinstance(n, int) and n > 0 for n in controls.values())
@@ -185,7 +196,7 @@ def main() -> int:
 
     out["measurement"] = {
         "valid": valid,
-        "requests_that_never_completed": unreachable,
+        "requests_that_never_completed": unreachable,  # includes non-2xx answers
         "positive_controls_records": controls,
         "positive_controls_have_records": controls_have_records,
         "why": (
