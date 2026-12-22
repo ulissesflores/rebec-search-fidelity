@@ -32,7 +32,7 @@ interrogate -f 100 code scripts tests run_all.py
 
 1. **Todo número publicado é verificado por um teste.** Se um número mudar, mude o teste e explique o motivo no pull request.
 2. **Nunca edite um arquivo congelado.** Congelados: `data/raw/`, `data/derived/`, `output/`, `PROVENANCE.json`, `runs/`, `docs/paper/`. Publique qualquer correção em uma errata datada ou em uma nova versão, sem alterar o original.
-3. **Confira o selo antes e depois da sua mudança** com `python scripts/verify_chain.py`. Os arquivos listados como congelados estão sob o selo; `.github/` e os arquivos da comunidade ficam fora dele; se um arquivo selado precisar mudar, diga isso no pull request, pois isso exige um selo novo e uma versão nova.
+3. **Confira o selo antes e depois da sua mudança** com `python scripts/verify_chain.py`. Arquivos sob o selo: 35, registrados em `runs/20260904T205437Z/chain.json`. Sob o selo: `data/raw/`, `data/derived/`, `output/`. Congelados só por esta regra, então uma alteração ali não faria a verificação falhar: `PROVENANCE.json` (arquivos selados: 0 de 1), `runs/` (arquivos selados: 0 de 12), `docs/paper/` (arquivos selados: 3 de 4); `.github/` e os arquivos da comunidade ficam fora dele; se um arquivo selado precisar mudar, diga isso no pull request, pois isso exige um selo novo e uma versão nova.
 4. **Nenhum dado privado.** Nenhum caminho pessoal, token ou e-mail privado; a exceção são só os metadados públicos do autor.
 5. **Decisões vão em um ADR** (`docs/adr/`), numerado e datado, nunca reescrito.
 
