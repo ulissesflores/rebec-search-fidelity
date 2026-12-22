@@ -29,6 +29,6 @@ ignore-init-module = true
 exclude = ["runs"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "assets/brand"]
 addopts = "-m 'not live'"
 markers = ["live: hits the network; deselected by default"]
