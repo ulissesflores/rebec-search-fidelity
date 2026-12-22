@@ -410,6 +410,10 @@ def attested(en: str, pt: str) -> list[dict]:
     return rows
 
 
+_SUPERSEDED_FILE = ROOT / "docs" / "paper" / "superseded-files.json"
+SUPERSEDED = json.loads(_SUPERSEDED_FILE.read_text())["superseded"]
+"""Files replaced after publication: label -> the hash both editions print (see ERRATA.md)."""
+
 HASH_TABLE = {
     "code/measurement.py": ROOT / "code" / "measurement.py",
     "code/measure_public_search.py": ROOT / "code" / "measure_public_search.py",
@@ -440,9 +444,12 @@ def hashes(en: str, pt: str) -> list[dict]:
             fail("hashes", f"file missing: {path}")
             continue
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        published = SUPERSEDED.get(label, {}).get("published_sha256")
         for edition, text in (("EN", en), ("PT", pt)):
-            if actual not in text:
-                printed = re.search(rf"`{re.escape(label)}`\s*\|\s*`([0-9a-f]{{64}})`", text)
+            printed = re.search(rf"`{re.escape(label)}`\s*\|\s*`([0-9a-f]{{64}})`", text)
+            if published and printed and printed.group(1) == published:
+                continue  # this row prints the published bytes; the errata supersedes them
+            if actual not in text or (published and not printed):
                 fail(
                     "hashes",
                     f"{edition}: {label} "

@@ -57,3 +57,7 @@ and the manuscripts say more than the preserved evidence shows:
   differences listed here.
 - The current state of the search was last measured on 2026-09-04 (defect 2 still held; recall not re-measured) and is
   not asserted today.
+
+## Update 2026-12-22
+
+The root `f8cfa7b1…` describes the 1.1.1 deposit. The corrections listed in `ERRATA.md` change three sealed scripts and rebuild the seal (see `PROVENANCE.json`); the published bytes of those scripts are kept in `docs/paper/superseded-files.json`.

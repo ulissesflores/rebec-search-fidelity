@@ -1,0 +1,25 @@
+{
+  "run_id": "20261222T210319Z",
+  "created_utc": "2026-12-22T21:03:19.404241+00:00",
+  "git": {
+    "repository_url": "set at release",
+    "commit": "96912db4eb45323cb2863784aaa4afa60758b5aa",
+    "tag": null
+  },
+  "environment": {
+    "platform": "macOS-26.7.5-arm64-arm-64bit-Mach-O",
+    "python_version": "3.13.9",
+    "python_implementation": "CPython",
+    "architecture": "arm64",
+    "pip_freeze": [
+      "Pygments==2.21.1",
+      "iniconfig==2.3.1",
+      "packaging==26.4",
+      "pluggy==1.7.0",
+      "pytest==9.2.0"
+    ]
+  },
+  "artifact_root": "f15de0a41060e01b9a90c6588c1dea36ad62fee9606b76535bfd9cb249f0bf2e",
+  "chain_algorithm": "sha256 Merkle-per-stage + left-fold chain (scripts/build_chain.py)",
+  "notes": "rebec-search-fidelity seal; captures frozen, figures byte-reproducible"
+}

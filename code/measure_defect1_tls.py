@@ -55,6 +55,11 @@ USER_AGENT = (
 TIMEOUT = 30
 
 
+# OpenSSL X509_V_ERR_HOSTNAME_MISMATCH (62) and X509_V_ERR_IP_ADDRESS_MISMATCH (64): the only
+# verification failures that mean "this certificate does not cover that host name".
+HOSTNAME_MISMATCH_CODES = (62, 64)
+
+
 def widget_targets() -> list[str]:
     """Every URL for this site that the published widget configuration names."""
     request = urllib.request.Request(CSE_CONFIG, headers={"User-Agent": USER_AGENT})
@@ -80,6 +85,10 @@ def verified_handshake(host: str) -> tuple[bool, str | None, list[str]]:
                 names = [value for kind, value in cert.get("subjectAltName", ()) if kind == "DNS"]
                 return True, None, sorted(names)
     except ssl.SSLCertVerificationError as exc:
+        if exc.verify_code not in HOSTNAME_MISMATCH_CODES:
+            # An expired or untrusted certificate is not "the certificate does not cover
+            # the name": the measurement did not isolate the defect, so it does not count.
+            raise
         return False, f"{type(exc).__name__}: {exc.verify_message or exc}", []
 
 
@@ -105,9 +114,9 @@ def main() -> int:
     except Exception as exc:  # DNS, connection refused, timeout, unreadable config
         error = f"{type(exc).__name__}: {exc}"
 
-    valid = error is None and www_verified is not None
+    valid = error is None and www_verified is not None and bool(targets)
     widget_points_at_www = any(t.startswith(f"http://{WWW_HOST}") for t in targets)
-    certificate_covers_www = bool(www_verified)
+    certificate_covers_www = bool(www_verified)  # only read when ``valid``: a handshake ran
     holds = valid and widget_points_at_www and not certificate_covers_www
 
     report = {

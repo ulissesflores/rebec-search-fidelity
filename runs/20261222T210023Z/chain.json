@@ -1,0 +1,108 @@
+{
+  "provenance_version": "1.0",
+  "algorithm": "sha256",
+  "paper": "When a trial registry outsources its own search: measured defects in the public search of ReBEC",
+  "semantics": {
+    "evidence": "frozen -- network captures of 2026-08-25 (live endpoints) and of 2025-09-23 (Internet Archive); not re-runnable on demand, and the instruments exit non-zero once the registry repairs the search",
+    "derivation": "reproducible to the byte -- the figures are pure-stdlib SVG with no plotting library, so they regenerate identically on any machine",
+    "artifact_root": "portable, machine-independent tamper-evidence over code + raw captures + sealed results + figures + paper"
+  },
+  "sealed_by_interpreter": {
+    "python": "3.13.9",
+    "platform": "macOS-26.7.5-arm64-arm-64bit-Mach-O",
+    "sha256": "8b31cc69b676276cb709fea140d848089574ee49f6a0c17d61fa560fc3227389",
+    "note": "signing interpreter only; NOT folded into artifact_root"
+  },
+  "stages": [
+    {
+      "name": "code",
+      "kind": "derivation-input",
+      "merkle_root": "33254f1fde8a67b5f4be85d1faef5dd2d44d481a149fbb5658f587ef492c61db",
+      "leaves": {
+        "code/make_figure.py": "1492ac993f36c8bf1475fc9ca468c3649f5c584f4155947a680dc56b3f404d51",
+        "code/measure_archive_timeline.py": "207452ea4b74e1a92f66970edde2c48a333497d9a9b63106d6b11e9ea2b3b1dd",
+        "code/measure_defect1_tls.py": "1cd13e20f4608ea63c90aaba840b0b77853ae9110a17d68040db83965055195c",
+        "code/measure_downstream_mentions.py": "4bb8eac8e611e1fdc9eb4be069a7a353a9a8a3eb13449fb25a8411714bcd6e3f",
+        "code/measure_public_search.py": "1f10ec7c066121615e25588c91a680b97ae87bdbb522c3c8f33e25a2ad56a9fd",
+        "code/measurement.py": "55b5e58f734fab5cfa36e54dc5a68d48726f8250203688484c69e8e3c316ce9f",
+        "code/quality_checks.py": "1e1f0794c65f07e6ccd1fe2bf0ab6690842e4f43c1dfbbd3c83c655756e6f9e6",
+        "scripts/build_chain.py": "4008986c79901261e57f099738f5c7c96b1ed01417a5ff8fce299079d8dda80a",
+        "scripts/hash_utils.py": "e4dee7bd50bbe2840b99c835a8c22cefae64fd77d816b8135721a75480762410",
+        "scripts/verify_chain.py": "19a1a001875de932589ea98dbf4dff84b58d7ca5e5394d0fce10efd94dab8d03",
+        "tests/test_citations_live.py": "aeb8683bc68ed0837d9a49645bfeef61004914a923a3f6d900bb7ac8bd11eca2",
+        "tests/test_determinism.py": "9b9a63d3b2969fb3740c3002d08eb82e495ac6bc89b8a1a88b73dc1b42d6fccb",
+        "tests/test_measurement_validity.py": "f56c24fde70797c91dce63ab72896360bf88747aac8b91162043333b66ed243a",
+        "tests/test_paper_numbers.py": "6d11920c5b0a27ef1ccee257dc03b9ca5c9395fa8e4af88b74b9ae95ded26237"
+      },
+      "hash": "33254f1fde8a67b5f4be85d1faef5dd2d44d481a149fbb5658f587ef492c61db",
+      "chain_link": "99a3508ba2aaf2add06be90d0434b88bdbb28dbef144287b1e96a925dd84894e"
+    },
+    {
+      "name": "evidence",
+      "kind": "frozen-evidence",
+      "merkle_root": "32ec4b249db5a480096297906b64715e896fecee5b18f4996a35ffd7bd9a4507",
+      "leaves": {
+        "data/derived/database-dengue-ids.json": "db7bbf18e1a4d3a341d23e87373e466c2baf5815ec9c424e63c75a57ecf8f9c5",
+        "data/derived/recall-dengue.json": "0a67fa71b190c5cb06e71f106388e80e5bab19f28316eb89a84e28eb5c898af6",
+        "data/raw/cse.js": "e189070f0722d01bfd5cf5d797a1626bdfa4de58bd42bd3384ae63e695ce7d22",
+        "data/raw/rebec-openapi.json": "dca2061e7f5874cd1d669f9254ef279382d472e8d9a7d0478879541befd21e57",
+        "data/raw/rebec-prion-hit.json": "021878befc91e288c5c175cbf379f36fa37f93ee51fd5a1a88e86dfb42cda3e8",
+        "data/raw/wayback/wb-0923-artrite.txt": "e47f39fbc73fede9f75e40ac37013d610581b4866f54d923b8f46cb76dbfca16",
+        "data/raw/wayback/wb-0923-crohn.txt": "e47f39fbc73fede9f75e40ac37013d610581b4866f54d923b8f46cb76dbfca16",
+        "data/raw/wayback/wb-0923-psoarth.txt": "e47f39fbc73fede9f75e40ac37013d610581b4866f54d923b8f46cb76dbfca16",
+        "data/raw/wayback/wb-2024-06-05-q-RBR2bzspnz.html": "0137ac44066f3a85d670fac99e2117a5021342837a133037a85302e371fca730",
+        "data/raw/wayback/wb-2025-09-13-bare.txt": "37a7e407393eb702ff820ad572c8e303cb4f0db4f51f8b28a05f0f490b5a212c",
+        "data/raw/wayback/wb-2026-02-20-bare.txt": "52049c469326e54dee2d086409203a9e30601a822a096b62df82a4f4d7378b49"
+      },
+      "hash": "32ec4b249db5a480096297906b64715e896fecee5b18f4996a35ffd7bd9a4507",
+      "chain_link": "4fe9a2f0d42ba36d25a1d3480adf5213278c55c0b43d4abf8fe1641b86e46199"
+    },
+    {
+      "name": "results",
+      "kind": "frozen-evidence",
+      "merkle_root": "0e1806d2942998998aff355d8ea422c3f3f208fb2a5d8b684b4b7fbc9d8012f8",
+      "leaves": {
+        "output/archive-timeline.json": "b6e1d54f7a5024041ab9415390b30688379fb79584d1f1a1bcd04664f689bd48",
+        "output/downstream-mentions.json": "41bf770d7fb2ea305fb4e7798b88bf682577a6a4a78fcee219c789f86444b9a6",
+        "output/public-search-vs-database.json": "0be693fab53218e0b0e132e10ff8a253129ed36fd7e64550eb72e6ae54aa4843",
+        "output/repair-2026-09-04/ct-log-ensaiosclinicos.json": "1935ab339862a4d61c8f778267f714ecee050adbfc17d283faab0fdf1f13725d",
+        "output/repair-2026-09-04/defect1-tls.json": "c79d7f1d55c9c86498418f04949b7d1963e378407add14ab6c099a94af5f8600",
+        "output/repair-2026-09-04/public-search.json": "b8f201e0e795250dbe35c46e8a634313d601a7e89716084fb447b37c5c65acb4"
+      },
+      "hash": "0e1806d2942998998aff355d8ea422c3f3f208fb2a5d8b684b4b7fbc9d8012f8",
+      "chain_link": "d86dff0ccd2916c718bbcd4d4fb14d0ad734cb50117e2410cf3caa394e417a93"
+    },
+    {
+      "name": "figures",
+      "kind": "reproducible-derivation",
+      "merkle_root": "8a55bf781545a0229112d3848d7f2104f241530a1df7561a3d94e347c28f38f6",
+      "leaves": {
+        "output/figures/fig1-defect1-chain-pt.svg": "c19027caa66c82a20906c75bf36eeb08f4496cba0c9661d66274b24eff097506",
+        "output/figures/fig1-defect1-chain.svg": "bcf498856d53fa732157583bae3daddb40ec2e55951655f18e14a95b5c601e8e"
+      },
+      "hash": "8a55bf781545a0229112d3848d7f2104f241530a1df7561a3d94e347c28f38f6",
+      "chain_link": "0c31f2ee10089c31dd0090d08d8d94e0836c5cbb771e0c3f60854a120d1183ff"
+    },
+    {
+      "name": "paper",
+      "kind": "artifact",
+      "merkle_root": "79dd64a79801c4d25b4fc318cba9630c4446c3e2e7e15c4fdefe4a5882e133d9",
+      "leaves": {
+        "docs/paper/MANUSCRIPT-en.md": "f742c996935825a36f1541b2a47b6ec12f119c53947bb5a6a33b6e4460e335e4",
+        "docs/paper/MANUSCRITO-pt-BR.md": "eab2879583d8bc25c7e8d81c58f8b21c49c50137127e747e30c03af1bd978a18",
+        "docs/paper/QUALITY-CALIBRATION.md": "93adb97e52eb5592e8270285fe8ad97adf1b44ed127db9cae92462103d46222c"
+      },
+      "hash": "79dd64a79801c4d25b4fc318cba9630c4446c3e2e7e15c4fdefe4a5882e133d9",
+      "chain_link": "2624fa9ff86aed642b2b92a6a14b7e34b1742f87d2dd8f49eace2a4e6b26c289"
+    }
+  ],
+  "chain_order": [
+    "code",
+    "evidence",
+    "results",
+    "figures",
+    "paper"
+  ],
+  "artifact_root": "2624fa9ff86aed642b2b92a6a14b7e34b1742f87d2dd8f49eace2a4e6b26c289",
+  "doi_anchor": "set at release: the Zenodo Version DOI binds this artifact_root"
+}

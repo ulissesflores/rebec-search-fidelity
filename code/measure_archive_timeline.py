@@ -33,6 +33,7 @@ import json
 import sys
 import urllib.parse
 import urllib.request
+from email.utils import parsedate_to_datetime
 
 from measurement import add_out_argument, report_outcome, write_report
 
@@ -61,6 +62,16 @@ def get(url: str, timeout: int = 60) -> bytes:
         return r.read()
 
 
+def term_present(term: str, text: str) -> bool:
+    """Whether any word of the query appears in the (lower-cased) page.
+
+    A compound query such as "artrite psoriática" counts as present when either word
+    appears, so a capture cannot pass as "does not contain its term" because only the
+    first word was looked for.
+    """
+    return any(word in text for word in term.lower().split())
+
+
 def snapshot(timestamp: str, term: str) -> dict:
     """Download one capture verbatim and describe it.
 
@@ -81,7 +92,19 @@ def snapshot(timestamp: str, term: str) -> dict:
         all in the returned HTML.
     """
     target = f"{BASE}?q={urllib.parse.quote_plus(term)}"
-    body = get(f"https://web.archive.org/web/{timestamp}id_/{target}")
+    expected_url = f"https://web.archive.org/web/{timestamp}id_/{target}"
+    request = urllib.request.Request(expected_url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=60) as r:
+        final_url = r.geturl()
+        memento = r.headers.get("Memento-Datetime", "")
+        body = r.read()
+    if final_url != expected_url:
+        raise ValueError(f"the archive redirected {timestamp} to {final_url}, not the capture")
+    if not memento:
+        raise ValueError(f"capture {timestamp} carries no Memento-Datetime header")
+    real = parsedate_to_datetime(memento).astimezone(dt.UTC).strftime("%Y%m%d%H%M%S")
+    if real != timestamp:
+        raise ValueError(f"capture {timestamp} carries Memento-Datetime {memento}")
     if body[:2] == b"\x1f\x8b":  # the archive returns the body as it stored it
         body = gzip.decompress(body)
     text = body.decode("utf-8", "replace").lower()
@@ -90,7 +113,7 @@ def snapshot(timestamp: str, term: str) -> dict:
         "term": term,
         "bytes": len(body),
         "sha256": hashlib.sha256(body).hexdigest(),
-        "term_present_in_html": term.split()[0].lower() in text,
+        "term_present_in_html": term_present(term, text),
     }
 
 

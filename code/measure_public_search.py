@@ -101,12 +101,23 @@ def fetch(url: str, params: dict, attempts: int = 3) -> tuple[int | None, bytes]
             ) as r:
                 return r.status, r.read()
         except urllib.error.HTTPError as e:
-            return e.code, e.read()
+            try:
+                return e.code, e.read()
+            except Exception:
+                return e.code, b""
         except Exception as e:
             if n == attempts - 1:
                 return None, str(e).encode()
             time.sleep(2**n)
     return None, b""
+
+
+REGISTRY_PAGE_MARKER = b"<title>REBEC</title>"
+
+
+def is_answer(status: int | None) -> bool:
+    """Whether an HTTP status means the endpoint actually ran the request (200)."""
+    return status == 200
 
 
 def digest(body: bytes) -> dict:
@@ -131,9 +142,11 @@ def main() -> int:
     }
 
     # arms 1 and 2: the public search, control alongside term of interest
+    page_is_registry: dict[str, bool] = {}
     for term in TERMS:
         status, body = fetch(PUBLIC_SEARCH, {"q": term})
         out["public_search"][term] = {"http": status, **digest(body)}
+        page_is_registry[term] = REGISTRY_PAGE_MARKER in body
 
     bodies = out["public_search"].values()
     identical = len({v["sha256"] for v in bodies}) == 1
@@ -157,14 +170,17 @@ def main() -> int:
     discriminates = len({v for v in filtered.values() if v is not None}) > 1
 
     # arm 4: the unrecognised-parameter trap, measured rather than asserted
-    _, trap_body = fetch(DATA_ENDPOINT, {"q": "dengue"})
+    trap_status, trap_body = fetch(DATA_ENDPOINT, {"q": "dengue"})
     try:
         parsed = json.loads(trap_body)
         out["unrecognised_parameter"] = {
             "parameter": "q",
             "recordsFiltered": parsed.get("recordsFiltered"),
             "recordsTotal": parsed.get("recordsTotal"),
-            "returns_whole_database": parsed.get("recordsFiltered") == parsed.get("recordsTotal"),
+            "returns_whole_database": (
+                isinstance(parsed.get("recordsFiltered"), int)
+                and parsed.get("recordsFiltered") == parsed.get("recordsTotal")
+            ),
         }
     except Exception:
         out["unrecognised_parameter"] = {"parameter": "q", "error": "non-JSON response"}
@@ -173,19 +189,36 @@ def main() -> int:
     # registry: a request that never completed, or a positive control that comes
     # back empty, means the measurement did not happen. Reporting that as
     # "the finding no longer holds" would commit the very confusion of §2.1.
+    # Not only "never completed": an HTTP 403 (client blocked), 429 (rate limited) or
+    # 5xx (server down) is an answer from the door, not from the search, and says
+    # nothing about whether the search filters.
     unreachable = sorted(
         t
         for section in ("public_search", "registry_database")
         for t, v in out[section].items()
-        if v["http"] is None
+        if not is_answer(v["http"])
     )
+    # A 200 that is not the registry's page (a block or captcha page) is not the search either.
+    unreachable += sorted(
+        f"{t} (not the registry page)"
+        for t, ok in page_is_registry.items()
+        if not ok and is_answer(out["public_search"][t]["http"])
+    )
+    # The data endpoint must answer every term with real counts, and the trap query with 200.
+    unreachable += sorted(
+        f"{t} (no record counts)"
+        for t, v in out["registry_database"].items()
+        if is_answer(v["http"]) and not isinstance(v.get("recordsFiltered"), int)
+    )
+    if not is_answer(trap_status):
+        unreachable.append(f"trap query (HTTP {trap_status})")
     controls = {t: filtered.get(t) for t in ("dengue", "diabetes")}
     controls_have_records = all(isinstance(n, int) and n > 0 for n in controls.values())
     valid = not unreachable and controls_have_records
 
     out["measurement"] = {
         "valid": valid,
-        "requests_that_never_completed": unreachable,
+        "requests_that_never_completed": unreachable,  # includes non-2xx answers
         "positive_controls_records": controls,
         "positive_controls_have_records": controls_have_records,
         "why": (
