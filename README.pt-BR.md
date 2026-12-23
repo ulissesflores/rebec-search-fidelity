@@ -19,9 +19,6 @@
 
 </div>
 
-> [!NOTE]
-> **Errata, 2026-12-22.** Três dos scripts de medição podiam relatar um veredito que não mediram (busca bloqueada lida como "consertada", qualquer falha de certificado lida como "não cobre o host"). Os números publicados não mudam; os scripts corrigidos, o selo refeito e os itens em aberto estão em [`ERRATA.md`](ERRATA.md).
-
 > [!IMPORTANT]
 > **Resultado, como observações datadas.** Em **2026-08-25** (UTC): **(1)** a caixa de busca da página inicial do
 > registro enviava o visitante a um nome de host que o certificado TLS então servido não cobria, e a versão do Chrome
@@ -229,3 +226,7 @@ Metadados legíveis por máquina: [`CITATION.cff`](CITATION.cff), [`codemeta.jso
 
 Código Apache-2.0 · artigo, figuras e documentação CC-BY-4.0 · ver [`NOTICE`](NOTICE) para a divisão e para a situação
 das capturas de terceiros redistribuídas como evidência.
+
+## Nota de correção
+
+**2026-12-22.** Três scripts de medição podiam relatar um veredito que não mediram (busca bloqueada lida como "consertada", qualquer falha de certificado lida como "não cobre o host"). Os números publicados não mudam. Scripts corrigidos, selo refeito e pendências: [`ERRATA.md`](ERRATA.md).

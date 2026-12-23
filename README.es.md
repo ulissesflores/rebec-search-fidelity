@@ -19,9 +19,6 @@
 
 </div>
 
-> [!NOTE]
-> **Fe de erratas, 2026-12-22.** Tres de los scripts de medición podían informar un veredicto que no habían medido (una búsqueda bloqueada leída como "reparada", cualquier fallo de certificado leído como "no cubre el host"). Las cifras publicadas no cambian; los scripts corregidos, el sello reconstruido y los puntos abiertos están en [`ERRATA.md`](ERRATA.md).
-
 > [!IMPORTANT]
 > **Resultado, como observaciones fechadas.** El **2026-08-25** (UTC): **(1)** el cuadro de búsqueda de la página de
 > inicio del registro enviaba al visitante a un nombre de host que el certificado TLS que se presentaba entonces no cubría, y la versión
@@ -230,3 +227,7 @@ Metadatos legibles por máquina: [`CITATION.cff`](CITATION.cff), [`codemeta.json
 
 Código Apache-2.0 · artículo, figuras y documentación CC-BY-4.0 · véase [`NOTICE`](NOTICE) para la división y para la
 situación de las capturas de terceros redistribuidas como evidencia.
+
+## Nota de corrección
+
+**2026-12-22.** Tres scripts de medición podían informar un veredicto que no habían medido (una búsqueda bloqueada leída como "reparada", cualquier fallo de certificado leído como "no cubre el host"). Los números publicados no cambian. Scripts corregidos, sello rehecho y pendientes: [`ERRATA.md`](ERRATA.md).
