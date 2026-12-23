@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img alt="rebec-search-fidelity: seis términos distintos devolvieron una única página idéntica byte a byte, de 69.877 bytes; para dengue el endpoint de datos tenía 17 ensayos y la búsqueda pública mostró 14." src="assets/brand/banner-es-light.svg" width="100%">
+  <img alt="rebec-search-fidelity: Seis términos distintos devolvieron una página idéntica; para dengue el endpoint de datos tenía 17 registros y la búsqueda pública mostró 14." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
 **El 2026-08-25 la búsqueda pública de ReBEC, un registro primario de la OMS (ICTRP), respondió a seis consultas distintas con una única página idéntica. Este repositorio guarda los instrumentos, las capturas congeladas y los números sellados.**
@@ -25,12 +25,12 @@
 > datos del propio registro; y el cuadro de búsqueda de la página de inicio llevaba al Chrome actual a una advertencia de
 > seguridad. Un registro, un día, un término en el último recuento.
 >
-> **El registro ha cambiado desde entonces.** El certificado estaba reparado a comienzos de septiembre y, en diciembre, la
-> dirección antigua de búsqueda ya no existía y una página nueva filtraba. Vea [Después del informe](#después-del-informe).
+> **El registro ha cambiado desde entonces.** El certificado estaba reparado a comienzos de septiembre y, el
+> 2026-12-22, el autor vio un 404 en la dirección antigua de búsqueda y una página nueva que filtra. Vea [Después del informe](#después-del-informe).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="69.877 bytes, la misma página para los seis términos; 14/17 ensayos de dengue hallados por la búsqueda pública; 11 meses entre los dos puntos medidos; 1 de 3 defectos con reparación conocida (a 2026-09-04)." src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="69.877 bytes, la misma página para los seis términos; 14/17 registros devueltos por el endpoint de datos para dengue también mostrados por la búsqueda pública; 11 meses entre los dos puntos medidos; 1 de 3 defectos con reparación conocida (a 2026-09-04)." src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 ## El informe
@@ -66,7 +66,7 @@ evidencia conservada muestra: esta página ofrece una interpretación más restr
    completitud. Aquí la pregunta es otra: ¿la búsqueda pública del registro devuelve lo que guarda su endpoint de
    datos? La respuesta vale para un registro, dos fechas y un término en el recall.
 2. **Un protocolo transferible.** Las mediciones emparejan un término de interés con un **control positivo** y
-   comprueban si el cuerpo de la respuesta es **idéntico entre consultas distintas**: dos comprobaciones de bajo coste que muestran cuándo la respuesta HTTP no depende de la consulta. Una búsqueda que se ejecuta en el navegador del visitante aún puede filtrar después; por eso la página mostrada se comprueba aparte. El enfoque puede aplicarse a otros
+   comprueban si el cuerpo de la respuesta es **idéntico entre consultas distintas**: dos comprobaciones de bajo coste que detectan cuerpos de respuesta idénticos entre las consultas probadas. Una búsqueda que se ejecuta en el navegador del visitante aún puede filtrar después; por eso la página mostrada se comprueba aparte. El enfoque puede aplicarse a otros
    registros; el código publicado apunta a ReBEC.
 3. **Un hallazgo hecho para caducar.** Los instrumentos terminan con código distinto de cero cuando las respuestas dejan de
    ser idénticas. Si ReBEC repara la búsqueda, la reparación, y no este informe, pasa a ser el resultado de referencia. El
@@ -130,7 +130,7 @@ de host de `www` se completó correctamente el 2026-09-04, y el registro de tran
 certificado válido desde el 2026-08-25 (los dos registros no comparten número de serie). El defecto 2 seguía vigente (seis términos,
 un cuerpo de 71.162 bytes). El recall no se midió de nuevo.
 
-**El registro el 2026-12-22 (observado por el autor después de este informe; no se distribuye ninguna captura).** Este informe describe lo medido el 2026-08-25 (y el estado de la reparación el 2026-09-04); hoy el registro está mejor de lo que el informe describe. Visto en un navegador real el 2026-12-22, 18:06-18:07 (GMT-3): la dirección que midió el informe (`/search/query/simple`) responde "404 Page Not Found"; una página nueva, `/busca`, filtra (`dengue` unos 35-36 resultados, `diabetes` unos 1.820, `Creutzfeldt` ninguno). Para `dengue` el endpoint de datos tenía **18** ensayos (los 17 de agosto más RBR-10zsdjr9) y la página nueva encontró **17 de los 18**; de los 17 de este informe encontró 16 (la página antigua encontraba 14). El que faltó, RBR-5vpyh4, es un ensayo de Covid-19 cuya página no contiene la palabra "dengue"; buscando por su código aparece. Un término, un día, recuentos aproximados (de Google). La cobertura en otros términos no se midió; esta nota no dice qué cambió, por qué ni cuándo, y no llama reparado al defecto 2.
+**El registro el 2026-12-22 (observado por el autor después de este informe; no se distribuye ninguna captura).** Este informe describe lo medido el 2026-08-25 (y el estado de la reparación el 2026-09-04). Visto en un navegador real el 2026-12-22, 18:06-18:07 (GMT-3): la dirección que midió el informe (`/search/query/simple`) responde "404 Page Not Found"; una página nueva, `/busca`, filtra (`dengue` unos 35-36 resultados, `diabetes` unos 1.820, `Creutzfeldt` ninguno). Para `dengue` el endpoint de datos tenía **18** ensayos (los 17 de agosto más RBR-10zsdjr9) y la página nueva encontró **17 de los 18**; de los 17 de este informe encontró 16 (la página antigua encontraba 14). El que faltó, RBR-5vpyh4, es un ensayo de Covid-19 cuya página no contiene la palabra "dengue"; buscando por su código aparece. Un término, un día, recuentos aproximados (de Google). La cobertura en otros términos no se midió; esta nota no dice qué cambió, por qué ni cuándo, y no llama reparado al defecto 2.
 
 **Orden de los hechos en torno al informe (UTC; registro del autor, no una medición).** El 2026-08-25, a las 20:05, el autor avisó al registro y al Servicio de Información al Ciudadano (SIC) de Fiocruz de los problemas, antes de publicar. A las 22:54:08 entró en vigor el certificado nuevo, que cubre el host `www` (ya registrado en el §5.1 del informe). A las 23:29 la coordinación del registro respondió, agradeciendo el aviso y diciendo que, por precaución, había retirado la búsqueda de Google de la página mientras el equipo técnico investigaba el problema informado. El 2026-09-04 la nueva medición encontró el certificado arreglado y la dirección antigua de búsqueda aún respondiendo; el 2026-12-22 la dirección antigua responde 404 y la página nueva `/busca` halló 17 de los 18 ensayos de `dengue` (párrafo anterior). **Lo que se puede afirmar:** por declaración del propio registro, la retirada preventiva se hizo a causa del problema informado, y el registro respondió en unas tres horas y media, lo que merece reconocimiento. **Lo que no se puede afirmar:** que el informe causó el certificado nuevo o la página `/busca` de hoy; solo se conoce el orden de las fechas. El mensaje está en poder del autor y no se distribuye en este paquete.
 

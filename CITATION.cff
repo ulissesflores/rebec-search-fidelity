@@ -2,18 +2,19 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "When a trial registry outsources its own search: measured defects in the public search of ReBEC"
 abstract: >-
-  The Brazilian Registry of Clinical Trials (ReBEC) is a WHO ICTRP primary registry.
-  Its public search page was a Google Custom Search
-  element that runs in the visitor's browser. Three defects were measured on 2026-08-25 (UTC),
-  with released scripts and, for (3) and the browser warning in (1), by hand in a browser.
-  (1) The search box on the registry's own home page sent the visitor to a hostname the
-  site's TLS certificate did not then cover, so in current Chrome the search ended on a browser
-  security interstitial. (2) The served response did not vary across the queries tried: six
-  different terms returned HTTP 200 with a single byte-identical body, so the HTTP response alone does not show filtered results. (3) For the term dengue the data endpoint returned 17 trials and the public search
-  surfaced 14 of them; why three are missing is not established.
-  Internet Archive captures show the same behaviour on 2025-09-23, eleven months before our own
-  measurement; those are two measured points, not a continuous series.
-  Reported as an observable property of a public system, with no claim about intent.
+  The Brazilian Registry of Clinical Trials (ReBEC) is a WHO ICTRP primary registry. Its public
+  search page was a Google Custom Search element that runs in the visitor's browser. Three
+  defects were measured on 2026-08-25 (UTC), with released scripts and, for (3) and the browser
+  warning in (1), by hand in a browser. (1) The search box on the registry's own home page sent
+  the visitor to a hostname the site's TLS certificate did not then cover, so in current Chrome
+  the search ended on a browser security interstitial. (2) The served response did not vary
+  across the queries tried: six different terms returned HTTP 200 with a single byte-identical
+  body, so the HTTP response alone does not show filtered results. (3) For the term dengue the
+  data endpoint returned 17 trials and the public search surfaced 14 of them; why three are
+  missing is not established. Internet Archive captures show identical bodies for three queries
+  on 2025-09-23, eleven months before our own measurement; those are two measured points, not a
+  continuous series. Reported as an observable property of a public system, with no claim about
+  intent.
 type: software
 version: "1.1.1"
 date-released: "2026-09-04"

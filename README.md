@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="rebec-search-fidelity: six different search terms returned one byte-identical page of 69,877 bytes; for dengue the data endpoint held 17 trials and the public search showed 14." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="rebec-search-fidelity: Six different terms returned one byte-identical page; for dengue the data endpoint held 17 records and the public search showed 14 of them." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
 **On 2026-08-25 the public search of ReBEC, a WHO ICTRP primary registry, answered six different queries with one identical page. This repository holds the instruments, the frozen captures and the sealed numbers.**
@@ -25,12 +25,12 @@
 > returned; and the search box on the home page led current Chrome to a security warning. One registry, one day, one term
 > for the last count.
 >
-> **The registry has changed since.** The certificate was repaired by early September, and in December the old search
-> address was gone and a new page was filtering. See [After the report](#after-the-report).
+> **The registry has changed since.** The certificate was repaired by early September, and on
+> 2026-12-22 the author saw a 404 at the old search address and a new page that filters. See [After the report](#after-the-report).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="69,877 bytes, the same page for all six terms; 14/17 dengue trials shown by the public search; 11 months between the two measured points; 1 of 3 defects with a known repair (as of 2026-09-04)." src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="69,877 bytes, the same page for all six terms; 14/17 records returned by the data endpoint for dengue also shown by the public search; 11 months between the two measured points; 1 of 3 defects with a known repair (as of 2026-09-04)." src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 ## The report
@@ -66,7 +66,7 @@ the preserved evidence shows: this page gives the narrower reading, and
    different one: does the registry's public search return what its data endpoint holds? It answers for one registry,
    two dates, and one term for recall.
 2. **A protocol that transfers.** The measurements pair a term of interest with a **positive control** and test whether
-   the response body is **identical across different queries**: two cheap checks that show when the HTTP response does not depend on the query. A search that runs in the visitor's browser can still filter afterwards, so the rendered page is checked separately. The approach applies to other registries; the released code targets ReBEC.
+   the response body is **identical across different queries**: two cheap checks that detect identical response bodies across the queries tried. A search that runs in the visitor's browser can still filter afterwards, so the rendered page is checked separately. The approach applies to other registries; the released code targets ReBEC.
 3. **A finding built to expire.** The instruments are written to exit non-zero when the responses stop being identical.
    If ReBEC repairs the search, the repair, not this report, becomes the outcome of record. Defect 1 already has a recorded repair.
 
@@ -128,7 +128,7 @@ measured links between the search box and the interstitial:
 (the two records do not carry a shared serial number). Defect 2 still held (six terms, one body of
 71,162 bytes). Recall was not measured again.
 
-**The registry on 2026-12-22 (observed by the author after this report; no capture is distributed).** This report describes what was measured on 2026-08-25 (and the repair status of 2026-09-04); today the registry is in better shape than the report describes. Seen in a real browser on 2026-12-22, 18:06-18:07 (GMT-3): the address the report measured (`/search/query/simple`) answers "404 Page Not Found"; a new page, `/busca`, filters (`dengue` about 35-36 results, `diabetes` about 1,820, `Creutzfeldt` none). For `dengue` the data endpoint held **18** trials (the 17 of August plus RBR-10zsdjr9) and the new page found **17 of the 18**; of the 17 of this report it found 16 (the old page found 14). The one it missed, RBR-5vpyh4, is a Covid-19 trial whose page does not contain the word "dengue"; searching by its code finds it. One term, one day, counts approximate (Google's). Coverage over other terms was not measured; this note does not say what changed, why or when, and does not call defect 2 repaired.
+**The registry on 2026-12-22 (observed by the author after this report; no capture is distributed).** This report describes what was measured on 2026-08-25 (and the repair status of 2026-09-04). Seen in a real browser on 2026-12-22, 18:06-18:07 (GMT-3): the address the report measured (`/search/query/simple`) answers "404 Page Not Found"; a new page, `/busca`, filters (`dengue` about 35-36 results, `diabetes` about 1,820, `Creutzfeldt` none). For `dengue` the data endpoint held **18** trials (the 17 of August plus RBR-10zsdjr9) and the new page found **17 of the 18**; of the 17 of this report it found 16 (the old page found 14). The one it missed, RBR-5vpyh4, is a Covid-19 trial whose page does not contain the word "dengue"; searching by its code finds it. One term, one day, counts approximate (Google's). Coverage over other terms was not measured; this note does not say what changed, why or when, and does not call defect 2 repaired.
 
 **Order of events around the report (UTC; the author's record, not a measurement).** On 2026-08-25 at 20:05 the author notified the registry and the Fiocruz citizen information service (SIC) of the problems, before publishing. At 22:54:08 the new certificate that covers the `www` host became valid (already recorded in §5.1 of the report). At 23:29 the registry's coordination replied, thanking the author for the notice and saying that, as a precaution, it had taken the Google search off the page while its technical team investigated the reported problem. On 2026-09-04 the re-measurement found the certificate repaired and the old search address still answering; on 2026-12-22 the old address answers 404 and the new `/busca` page found 17 of the 18 `dengue` trials (previous paragraph). **What can be said:** by the registry's own statement, the precaution was taken because of the reported problem, and the registry answered in about three and a half hours, which deserves credit. **What cannot be said:** that the report caused the new certificate or today's `/busca` page; only the order of the dates is known. The message is held by the author and is not distributed in this package.
 

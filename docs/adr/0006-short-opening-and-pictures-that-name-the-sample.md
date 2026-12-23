@@ -11,7 +11,7 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 
 ## Context
 
-The opening of the READMEs carried some thirty numbers and two long notes before the first picture. The banner said "the
+The opening of the READMEs carried some thirty numbers and two long notes before the cards with the findings. The banner said "the
 same page for every query", which the README itself denies: six queries were made. The citation abstract still said that
 the search does not query the registry's database and gave causes for two omissions, both withdrawn in ADR 0003. The
 picture test searched for numbers in the SVG source, so a picture could change without failing it.

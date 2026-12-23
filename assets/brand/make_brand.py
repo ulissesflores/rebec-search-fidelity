@@ -102,6 +102,14 @@ def wrap(s: str, width: int) -> list[str]:
     return lines + [cur]
 
 
+def fit(s: str, width: int, most: int) -> list[str]:
+    """Wrap ``s`` and refuse a text that needs more than ``most`` lines, instead of cutting it."""
+    lines = wrap(s, width)
+    if len(lines) > most:
+        raise ValueError(f"{len(lines)} lines, at most {most}: {s}")
+    return lines
+
+
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False) -> str:
     """Return an SVG text element; ``anchor`` is visual (``start`` = left edge, also in RTL)."""
     d = ' direction="rtl" unicode-bidi="plaintext"' if rtl else ""
@@ -216,7 +224,7 @@ def banner(spec: dict, lang: str, theme: str, facts: dict) -> str:
             rtl,
         )
     )
-    for k, line in enumerate(wrap(tag, 78 if not rtl else 66)):
+    for k, line in enumerate(fit(tag, 78 if not rtl else 66, 2)):
         body.append(text(ax, 212 + k * 30, line, c["ink"], 22, 400, side, rtl))
     body.append(text(ax, 276, T["chips"], c["mute"], 16, 400, side, rtl))
     return svg(w, h, f"{spec['repo']}: {tag}", body)
@@ -246,7 +254,7 @@ def cards(spec: dict, lang: str, theme: str, facts: dict) -> str:
         label = (
             T["cards"][i].format(**spec["vars"](facts, lang)) if "vars" in spec else T["cards"][i]
         )
-        for k, line in enumerate(wrap(label, 30 if not rtl else 26)[:4]):
+        for k, line in enumerate(fit(label, 30 if not rtl else 26, 3)):
             body.append(text(cx, 124 + k * 21, line, c["ink"], 15, 400, anchor, rtl))
     v = spec["vars"](facts, lang) if "vars" in spec else {}
     alt = "; ".join(f"{n} {lbl.format(**v)}" for n, lbl in zip(shown, T["cards"], strict=True))
@@ -436,11 +444,11 @@ SPEC = {
     "text": {
         "en": dict(
             title="The same page for six queries",
-            tag="Six different terms returned one byte-identical page of {bytes} bytes; for dengue the data endpoint held {db} trials and the public search showed {found}.",
+            tag="Six different terms returned one byte-identical page; for dengue the data endpoint held {db} records and the public search showed {found} of them.",
             chips="measured 2026-08-25  ·  five routes  ·  sealed SHA-256 chain",
             cards=[
                 "bytes: the same page for all {n} terms searched, from dengue to priônica",
-                "of the {db} dengue trials in the data endpoint were shown by the public search (recall)",
+                "recall for dengue: public search against the data endpoint",
                 "months between two dated captures, each with one page for different queries",
                 "of the {n_def} defects has a known repair: the certificate fault, measured {tls}",
             ],
@@ -449,55 +457,55 @@ SPEC = {
         ),
         "pt-BR": dict(
             title="A mesma página para seis buscas",
-            tag="Seis termos diferentes devolveram uma única página idêntica byte a byte, de {bytes} bytes; para dengue o endpoint de dados tinha {db} ensaios e a busca pública mostrou {found}.",
+            tag="Seis termos diferentes devolveram uma página idêntica; para dengue o endpoint de dados tinha {db} registros e a busca pública mostrou {found} deles.",
             chips="medido em 2026-08-25  ·  cinco rotas  ·  cadeia SHA-256 selada",
             cards=[
                 "bytes: a mesma página para os {n} termos buscados, de dengue a priônica",
-                "dos {db} ensaios de dengue do endpoint de dados apareceram na busca pública (recall)",
-                "meses entre duas capturas datadas, cada uma com uma só página para consultas diferentes",
-                "dos {n_def} defeitos tem reparo conhecido: a falha do certificado, medido em {tls}",
+                "recall para dengue: busca pública contra o endpoint de dados",
+                "meses entre duas capturas, cada uma com uma só página para consultas diferentes",
+                "dos {n_def} defeitos tem reparo conhecido: o certificado, em {tls}",
             ],
             chart_title="Tamanho da página da busca pública por termo, e registros no banco do registro",
             note="Os mesmos bytes para os seis termos; as contagens do banco diferem por termo. Registro primário da OMS (ICTRP), medido em 2026-08-25.",
         ),
         "es": dict(
             title="La misma página para seis búsquedas",
-            tag="Seis términos distintos devolvieron una única página idéntica byte a byte, de {bytes} bytes; para dengue el endpoint de datos tenía {db} ensayos y la búsqueda pública mostró {found}.",
+            tag="Seis términos distintos devolvieron una página idéntica; para dengue el endpoint de datos tenía {db} registros y la búsqueda pública mostró {found}.",
             chips="medido el 2026-08-25  ·  cinco rutas  ·  cadena SHA-256 sellada",
             cards=[
                 "bytes: la misma página para los {n} términos buscados, de dengue a priônica",
-                "de los {db} ensayos de dengue del endpoint de datos aparecieron en la búsqueda pública (recall)",
-                "meses entre dos capturas fechadas, cada una con una sola página para consultas distintas",
-                "de los {n_def} defectos tiene reparación conocida: la falla del certificado, medido el {tls}",
+                "recall para dengue: búsqueda pública frente al endpoint de datos",
+                "meses entre dos capturas, cada una con una sola página para consultas distintas",
+                "de los {n_def} defectos tiene reparación conocida: el certificado, el {tls}",
             ],
             chart_title="Tamaño de la página de la búsqueda pública por término, y registros en la base del registro",
             note="Los mismos bytes para los seis términos; los recuentos de la base difieren según el término. Registro primario de la OMS (ICTRP), medido el 2026-08-25.",
         ),
         "it": dict(
             title="La stessa pagina per sei ricerche",
-            tag="Sei termini diversi hanno restituito un'unica pagina identica byte per byte, di {bytes} byte; per dengue l'endpoint dati aveva {db} studi e la ricerca pubblica ne ha mostrati {found}.",
+            tag="Sei termini diversi hanno restituito una pagina identica; per dengue l'endpoint dati aveva {db} record e la ricerca pubblica ne ha mostrati {found}.",
             chips="misurato il 2026-08-25  ·  cinque percorsi  ·  catena SHA-256 sigillata",
             cards=[
                 "byte: la stessa pagina per tutti e {n} i termini cercati, da dengue a priônica",
-                "dei {db} studi su dengue dell'endpoint dati sono apparsi nella ricerca pubblica (recall)",
-                "mesi tra due acquisizioni datate, ciascuna con una sola pagina per interrogazioni diverse",
-                "dei {n_def} difetti ha una riparazione nota: il guasto del certificato, misurato il {tls}",
+                "recall per dengue: ricerca pubblica rispetto all'endpoint dati",
+                "mesi tra due acquisizioni, ciascuna con una sola pagina per ricerche diverse",
+                "dei {n_def} difetti ha una riparazione nota: il certificato, il {tls}",
             ],
             chart_title="Dimensione della pagina della ricerca pubblica per termine, e record nel database del registro",
             note="Gli stessi byte per i sei termini; i conteggi del database cambiano da termine a termine. Registro primario OMS (ICTRP), misurato il 2026-08-25.",
         ),
         "he": dict(
             title="אותו עמוד לשישה חיפושים",
-            tag="שישה מונחים שונים החזירו עמוד זהה בייט לבייט, {bytes} בתים; ב-dengue היו בנקודת הקצה {db} ניסויים והחיפוש הציג {found}.",
+            tag="שישה מונחים שונים החזירו עמוד זהה; עבור dengue היו בנקודת הקצה {db} רשומות והחיפוש הציג {found} מהן.",
             chips="נמדד ב-2026-08-25  ·  חמישה מסלולים  ·  שרשרת SHA-256 חתומה",
             cards=[
                 "בתים: אותו עמוד לכל ששת המונחים שחיפשנו, מ-dengue ועד priônica",
-                "מתוך {db} ניסויי dengue בנקודת הקצה של הנתונים הופיעו בחיפוש הציבורי (recall)",
+                "שיעור האחזור עבור dengue: החיפוש הציבורי מול נקודת הקצה",
                 "חודשים בין שתי לכידות מתוארכות, בכל אחת עמוד אחד לשאילתות שונות",
                 "מתוך {n_def} הליקויים יש תיקון מוכר: תקלת התעודה, נמדד ב-{tls}",
             ],
             chart_title="גודל עמוד החיפוש הציבורי לפי מונח, ורשומות בבסיס הנתונים של המרשם",
-            note="אותם בתים לששת המונחים; ספירות בסיס הנתונים שונות מונח למונח. מרשם ראשי של ארגון הבריאות העולמי (ICTRP), נמדד ב-2026-08-25.",
+            note="אותם בתים לששת המונחים; ספירות בסיס הנתונים שונות ממונח למונח. מרשם ראשי של ארגון הבריאות העולמי (ICTRP), נמדד ב-2026-08-25.",
         ),
     },
     "cards": [
