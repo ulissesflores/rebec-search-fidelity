@@ -398,14 +398,14 @@ def _row(en, pt, es, it, he):
 
 
 def _chart_rows() -> list:
-    words = _row("records", "registros", "registros", "record", "רשומות")
+    many = _row("records", "registros", "registros", "record", "רשומות")
+    one = _row("record", "registro", "registro", "record", "רשומה אחת")
     rows = []
     for t in TERMS:
         rows.append(
             {
                 "label": {
-                    lang: f"{t} · {_n(t)} {w}" if lang != "he" else f"{t} · {_n(t)} {w}"
-                    for lang, w in words.items()
+                    lang: f"{t} · {_records(_n(t), lang, one[lang], many[lang])}" for lang in many
                 },
                 "value": lambda f: f["bytes"],
                 "tone": "flat",
@@ -414,11 +414,19 @@ def _chart_rows() -> list:
     return rows
 
 
-def _n(term: str) -> str:
+def _records(n: int, lang: str, one: str, many: str) -> str:
+    """Count and noun in the grammar and the number format of ``lang``."""
+    if n == 1:
+        return one if lang == "he" else f"1 {one}"
+    return f"{fmt(n, lang, 0)} {many}"
+
+
+def _n(term: str) -> int:
+    """Return the record count the data endpoint reported for ``term``."""
     rec = json.loads(
         (ROOT / "output" / "public-search-vs-database.json").read_text(encoding="utf-8")
     )
-    return f"{rec['registry_database'][term]['recordsFiltered']:,}"
+    return rec["registry_database"][term]["recordsFiltered"]
 
 
 SPEC = {
@@ -427,69 +435,69 @@ SPEC = {
     "vars": _vars,
     "text": {
         "en": dict(
-            title="The same page for every query",
-            tag="Six different terms returned one byte-identical page of {bytes} bytes; for dengue the database holds {db} trials and the public search surfaces {found}.",
-            chips="measured 2026-08-25  ·  five independent routes  ·  sealed SHA-256 chain",
+            title="The same page for six queries",
+            tag="Six different terms returned one byte-identical page of {bytes} bytes; for dengue the data endpoint held {db} trials and the public search showed {found}.",
+            chips="measured 2026-08-25  ·  five routes  ·  sealed SHA-256 chain",
             cards=[
                 "bytes: the same page for all {n} terms searched, from dengue to priônica",
-                "of the {db} dengue trials in the registry database are found by its public search (recall)",
-                "months between the two measured points that show a search that does not filter",
+                "of the {db} dengue trials in the data endpoint were shown by the public search (recall)",
+                "months between two dated captures, each with one page for different queries",
                 "of the {n_def} defects has a known repair: the certificate fault, measured {tls}",
             ],
             chart_title="Size of the public search page by term, and records in the registry database",
-            note="Same bytes for every term; the database counts differ by term. WHO ICTRP primary registry, measured 2026-08-25.",
+            note="Same bytes for the six terms; the database counts differ by term. WHO ICTRP primary registry, measured 2026-08-25.",
         ),
         "pt-BR": dict(
-            title="A mesma página para toda busca",
-            tag="Seis termos diferentes devolveram uma única página idêntica byte a byte, de {bytes} bytes; para dengue o banco tem {db} ensaios e a busca pública mostra {found}.",
-            chips="medido em 2026-08-25  ·  cinco rotas independentes  ·  cadeia SHA-256 selada",
+            title="A mesma página para seis buscas",
+            tag="Seis termos diferentes devolveram uma única página idêntica byte a byte, de {bytes} bytes; para dengue o endpoint de dados tinha {db} ensaios e a busca pública mostrou {found}.",
+            chips="medido em 2026-08-25  ·  cinco rotas  ·  cadeia SHA-256 selada",
             cards=[
                 "bytes: a mesma página para os {n} termos buscados, de dengue a priônica",
-                "dos {db} ensaios de dengue do banco do registro são achados pela busca pública (recall)",
-                "meses entre os dois pontos medidos que mostram uma busca que não filtra",
+                "dos {db} ensaios de dengue do endpoint de dados apareceram na busca pública (recall)",
+                "meses entre duas capturas datadas, cada uma com uma só página para consultas diferentes",
                 "dos {n_def} defeitos tem reparo conhecido: a falha do certificado, medido em {tls}",
             ],
             chart_title="Tamanho da página da busca pública por termo, e registros no banco do registro",
-            note="Os mesmos bytes para todo termo; as contagens do banco diferem por termo. Registro primário da OMS (ICTRP), medido em 2026-08-25.",
+            note="Os mesmos bytes para os seis termos; as contagens do banco diferem por termo. Registro primário da OMS (ICTRP), medido em 2026-08-25.",
         ),
         "es": dict(
-            title="La misma página para toda búsqueda",
-            tag="Seis términos distintos devolvieron una única página idéntica byte a byte, de {bytes} bytes; para dengue la base tiene {db} ensayos y la búsqueda pública muestra {found}.",
-            chips="medido el 2026-08-25  ·  cinco rutas independientes  ·  cadena SHA-256 sellada",
+            title="La misma página para seis búsquedas",
+            tag="Seis términos distintos devolvieron una única página idéntica byte a byte, de {bytes} bytes; para dengue el endpoint de datos tenía {db} ensayos y la búsqueda pública mostró {found}.",
+            chips="medido el 2026-08-25  ·  cinco rutas  ·  cadena SHA-256 sellada",
             cards=[
                 "bytes: la misma página para los {n} términos buscados, de dengue a priônica",
-                "de los {db} ensayos de dengue de la base del registro los encuentra su búsqueda pública (recall)",
-                "meses entre los dos puntos medidos que muestran una búsqueda que no filtra",
+                "de los {db} ensayos de dengue del endpoint de datos aparecieron en la búsqueda pública (recall)",
+                "meses entre dos capturas fechadas, cada una con una sola página para consultas distintas",
                 "de los {n_def} defectos tiene reparación conocida: la falla del certificado, medido el {tls}",
             ],
             chart_title="Tamaño de la página de la búsqueda pública por término, y registros en la base del registro",
-            note="Los mismos bytes para cada término; los recuentos de la base difieren según el término. Registro primario de la OMS (ICTRP), medido el 2026-08-25.",
+            note="Los mismos bytes para los seis términos; los recuentos de la base difieren según el término. Registro primario de la OMS (ICTRP), medido el 2026-08-25.",
         ),
         "it": dict(
-            title="La stessa pagina per ogni ricerca",
-            tag="Sei termini diversi hanno restituito un'unica pagina identica byte per byte, di {bytes} byte; per dengue il database ha {db} studi e la ricerca pubblica ne mostra {found}.",
-            chips="misurato il 2026-08-25  ·  cinque percorsi indipendenti  ·  catena SHA-256 sigillata",
+            title="La stessa pagina per sei ricerche",
+            tag="Sei termini diversi hanno restituito un'unica pagina identica byte per byte, di {bytes} byte; per dengue l'endpoint dati aveva {db} studi e la ricerca pubblica ne ha mostrati {found}.",
+            chips="misurato il 2026-08-25  ·  cinque percorsi  ·  catena SHA-256 sigillata",
             cards=[
                 "byte: la stessa pagina per tutti e {n} i termini cercati, da dengue a priônica",
-                "dei {db} studi su dengue del database del registro sono trovati dalla ricerca pubblica (recall)",
-                "mesi tra i due punti misurati che mostrano una ricerca che non filtra",
+                "dei {db} studi su dengue dell'endpoint dati sono apparsi nella ricerca pubblica (recall)",
+                "mesi tra due acquisizioni datate, ciascuna con una sola pagina per interrogazioni diverse",
                 "dei {n_def} difetti ha una riparazione nota: il guasto del certificato, misurato il {tls}",
             ],
             chart_title="Dimensione della pagina della ricerca pubblica per termine, e record nel database del registro",
-            note="Gli stessi byte per ogni termine; i conteggi del database cambiano da termine a termine. Registro primario OMS (ICTRP), misurato il 2026-08-25.",
+            note="Gli stessi byte per i sei termini; i conteggi del database cambiano da termine a termine. Registro primario OMS (ICTRP), misurato il 2026-08-25.",
         ),
         "he": dict(
-            title="אותו עמוד לכל חיפוש",
-            tag="שישה מונחים שונים החזירו עמוד זהה בייט לבייט, {bytes} בתים; ב-dengue יש בבסיס {db} ניסויים והחיפוש מציג {found}.",
-            chips="נמדד ב-2026-08-25  ·  חמישה מסלולים בלתי תלויים  ·  שרשרת SHA-256 חתומה",
+            title="אותו עמוד לשישה חיפושים",
+            tag="שישה מונחים שונים החזירו עמוד זהה בייט לבייט, {bytes} בתים; ב-dengue היו בנקודת הקצה {db} ניסויים והחיפוש הציג {found}.",
+            chips="נמדד ב-2026-08-25  ·  חמישה מסלולים  ·  שרשרת SHA-256 חתומה",
             cards=[
                 "בתים: אותו עמוד לכל ששת המונחים שחיפשנו, מ-dengue ועד priônica",
-                "מתוך {db} ניסויי dengue בבסיס הנתונים של המרשם נמצאים בחיפוש הציבורי (recall)",
-                "חודשים בין שתי הנקודות שנמדדו ומראות חיפוש שאינו מסנן",
+                "מתוך {db} ניסויי dengue בנקודת הקצה של הנתונים הופיעו בחיפוש הציבורי (recall)",
+                "חודשים בין שתי לכידות מתוארכות, בכל אחת עמוד אחד לשאילתות שונות",
                 "מתוך {n_def} הליקויים יש תיקון מוכר: תקלת התעודה, נמדד ב-{tls}",
             ],
             chart_title="גודל עמוד החיפוש הציבורי לפי מונח, ורשומות בבסיס הנתונים של המרשם",
-            note="אותם בתים לכל מונח; ספירות בסיס הנתונים שונות מונח למונח. מרשם ראשי של ארגון הבריאות העולמי (ICTRP), נמדד ב-2026-08-25.",
+            note="אותם בתים לששת המונחים; ספירות בסיס הנתונים שונות מונח למונח. מרשם ראשי של ארגון הבריאות העולמי (ICTRP), נמדד ב-2026-08-25.",
         ),
     },
     "cards": [

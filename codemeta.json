@@ -18,7 +18,7 @@
   }
  ],
  "runtimePlatform": "Python 3.11+",
- "codeRepository": "set at release",
+ "codeRepository": "https://github.com/ulissesflores/rebec-search-fidelity",
  "relatedLink": [
   "https://ensaiosclinicos.gov.br",
   "https://www.who.int/clinical-trials-registry-platform"

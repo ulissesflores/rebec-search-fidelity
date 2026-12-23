@@ -81,6 +81,14 @@ def test_committed_facts_are_current() -> None:
     assert json.loads((HERE / "facts.json").read_text(encoding="utf-8")) == make_brand.measure()
 
 
+def test_committed_images_match_the_generator(tmp_path: Path) -> None:
+    """Every committed SVG is byte-identical to what ``make_brand.py`` draws from the data."""
+    names = make_brand.write_all(make_brand.SPEC, tmp_path, make_brand.measure())
+    assert sorted(names) == sorted(p.name for p in HERE.glob("*.svg"))
+    for name in names:
+        assert (HERE / name).read_bytes() == (tmp_path / name).read_bytes(), name
+
+
 def test_images_show_the_numbers() -> None:
     """Each language version prints the headline numbers in its own number format."""
     f = make_brand.measure()
