@@ -1,9 +1,8 @@
 # Roadmap
 
-## 0.1.0 — current (pre-DOI)
+## Where it stands
 
-Three defects measured on one registry, instruments released, provenance sealed.
-No GitHub release exists yet: the first release will be the one that mints the DOI.
+Three defects measured on one registry, instruments released, provenance sealed (version 1.1.1).
 
 ## Next, in the order the report itself names them (section 4.4)
 

@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
-  <img alt="rebec-search-fidelity: seis termos diferentes devolveram uma única página idêntica byte a byte, de 69.877 bytes; para dengue o banco do registro tem 17 ensaios e a busca pública mostra 14." src="assets/brand/banner-pt-BR-light.svg" width="100%">
+  <img alt="rebec-search-fidelity: Seis termos diferentes devolveram uma página idêntica; para dengue o endpoint de dados tinha 17 registros e a busca pública mostrou 14 deles." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
-**Em 2026-08-25 a busca pública do ReBEC, um registro primário da OMS (ICTRP), respondeu a seis consultas diferentes com a mesma página idêntica byte a byte e mostrou 14 dos 17 ensaios que o endpoint de dados do próprio registro devolve para `dengue`. Este repositório guarda os instrumentos, as capturas congeladas e os números selados.**
+**Em 2026-08-25 a busca pública do ReBEC, um registro primário da OMS (ICTRP), respondeu a seis consultas diferentes com uma única página idêntica. Este repositório guarda os instrumentos, as capturas congeladas e os números selados.**
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -13,36 +13,24 @@
 [![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSES/Apache-2.0.txt)
 [![License: CC BY 4.0](https://img.shields.io/badge/paper-CC--BY--4.0-blue)](LICENSES/CC-BY-4.0.txt)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
-[![tests](https://img.shields.io/badge/tests-23_passing-brightgreen)](tests/)
+[![tests](https://img.shields.io/badge/tests-40_passing-brightgreen)](tests/)
 [![reproducible](https://img.shields.io/badge/reproducible-SHA--256_chain-brightgreen)](PROVENANCE.json)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18544/badge)](https://www.bestpractices.dev/projects/18544)
 
 </div>
 
 > [!IMPORTANT]
-> **Resultado, como observações datadas.** Em **2026-08-25** (UTC): **(1)** a caixa de busca da página inicial do
-> registro enviava o visitante a um nome de host que o certificado TLS então servido não cobria, e a versão do Chrome
-> usada na medição exibia uma página de bloqueio de segurança; **(2)** seis termos diferentes devolveram HTTP 200 com um único corpo idêntico
-> byte a byte de **69.877 bytes**, enquanto o endpoint de dados do registro informava 17, 1.452, 1, 0, 0 e 0
-> registros de 9.629 para eles; **(3)** para `dengue` o endpoint de dados devolveu **17** ensaios (uma nova medição em setembro registrou 18) e a
-> busca pública mostrou **14** (recall 14/17, um termo, relativo a esse endpoint). Capturas do Internet Archive de
-> três consultas diferentes em **2025-09-23** também são idênticas byte a byte, **336 dias** antes: dois pontos
-> medidos, não uma série contínua.
+> **Resultado, como observações datadas.** Em **2026-08-25**, seis consultas diferentes à busca pública devolveram **uma
+> única página idêntica**; para `dengue`, o navegador mostrou **14 dos 17** ensaios que o endpoint de dados do próprio
+> registro devolveu; e a caixa de busca da página inicial levava o Chrome atual a um aviso de segurança. Um registro, um
+> dia, um termo na última contagem.
 >
-> **Estado na última medição (2026-09-04).** O defeito 1 tinha reparo conhecido: a verificação de nome de host do
-> `www` foi bem-sucedida em 2026-09-04, e o registro de transparência de certificados lista um certificado válido desde
-> 2026-08-25 (os dois registros não trazem um número de série em comum). O defeito 2 seguia valendo (seis termos, um corpo de
-> 71.162 bytes). O recall não foi medido de novo. O estado do registro em 2026-12-22 está na nota abaixo.
-
-> [!NOTE]
-> **O registro em 2026-12-22 (observado depois deste relatório; não faz parte dele).** Este relatório descreve o que foi medido em 2026-08-25 (e o estado do reparo em 2026-09-04); hoje o registro está melhor do que o relatório descreve. Visto num navegador real em 2026-12-22, 18:06-18:07 (GMT-3): o endereço que o relatório mediu (`/search/query/simple`) responde "404 Page Not Found"; uma página nova, `/busca`, filtra (`dengue` cerca de 35-36 resultados, `diabetes` cerca de 1.820, `Creutzfeldt` nenhum). Para `dengue` o endpoint de dados tinha **18** ensaios (os 17 de agosto mais RBR-10zsdjr9) e a página nova achou **17 dos 18**; dos 17 deste relatório achou 16 (a página antiga achava 14). O que faltou, RBR-5vpyh4, é um ensaio de Covid-19 cuja página não contém a palavra "dengue"; buscando pelo código ele aparece. Um termo, um dia, contagens aproximadas (do Google). A cobertura em outros termos não foi medida; esta nota não diz o que mudou, por quê nem quando, e não chama o defeito 2 de consertado.
-
-> [!NOTE]
-> **Ordem dos fatos em torno do relatório (UTC; registro do autor, não uma medição).** Em 2026-08-25, às 20:05, o autor avisou o registro e o Serviço de Informação ao Cidadão (SIC) da Fiocruz dos problemas, antes de publicar. Às 22:54:08 passou a valer o certificado novo, que cobre o host `www` (já registrado no §5.1 do relatório). Às 23:29 a coordenação do registro respondeu, agradecendo o aviso e dizendo que, por precaução, retirou a busca pelo Google da página enquanto a equipe técnica investigava o problema relatado. Em 2026-09-04 a nova medição encontrou o certificado consertado e o endereço antigo de busca ainda respondendo; em 2026-12-22 o endereço antigo responde 404 e a página nova `/busca` achou 17 dos 18 ensaios de `dengue` (nota acima). **O que se pode afirmar:** por declaração do próprio registro, a retirada preventiva foi feita por causa do problema relatado, e o registro respondeu em cerca de três horas e meia, o que merece reconhecimento. **O que não se pode afirmar:** que o relatório causou o certificado novo ou a página `/busca` de hoje; só se conhece a ordem das datas. A mensagem está com o autor e não é distribuída neste pacote.
+> **O registro mudou desde então.** O certificado estava consertado no começo de setembro e, em
+> 2026-12-22, o autor viu um 404 no endereço antigo de busca e uma página nova que filtra. Veja [Depois do relatório](#depois-do-relatório).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="69.877 bytes, a mesma página para os seis termos; 14/17 ensaios de dengue achados pela busca pública; 11 meses entre os dois pontos medidos; 1 de 3 defeitos com reparo conhecido (em 2026-09-04)." src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="69.877 bytes, a mesma página para os seis termos; 14/17 registros devolvidos pelo endpoint de dados para dengue também mostrados pela busca pública; 11 meses entre os dois pontos medidos; 1 de 3 defeitos com reparo conhecido (em 2026-09-04)." src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 ## O relatório
@@ -78,8 +66,7 @@ evidência preservada mostra: esta página apresenta uma interpretação mais re
    pergunta é outra: a busca pública do registro devolve o que o endpoint de dados guarda? A resposta vale para um
    registro, duas datas e um termo no recall.
 2. **Um protocolo que se transfere.** As medições pareiam um termo de interesse com um **controle positivo** e testam se
-   o corpo da resposta é **idêntico entre consultas diferentes**: duas verificações de baixo custo que distinguem uma
-   resposta vazia de uma resposta que ignora a consulta. A abordagem vale para outros registros; o código publicado
+   o corpo da resposta é **idêntico entre consultas diferentes**: duas verificações de baixo custo que detectam corpos de resposta idênticos entre as consultas testadas. Uma busca que roda no navegador do visitante ainda pode filtrar depois; por isso a página exibida é conferida à parte. A abordagem vale para outros registros; o código publicado
    mira o ReBEC.
 3. **Um achado feito para expirar.** Os instrumentos saem com código diferente de zero quando as respostas deixam de ser
    idênticas. Se o ReBEC repara a busca, o reparo, e não este relatório, vira o resultado de referência. O defeito 1 já tem reparo
@@ -106,18 +93,18 @@ python run_all.py
 === code/make_figure.py --lang en
 === code/make_figure.py --lang pt
 === code/quality_checks.py --offline
--> veredicto: PASS (0 falhas)
+-> verdict: PASS (0 failures)
 === -m pytest tests -q
-17 passed, 1 deselected
+33 passed, 1 deselected
 === scripts/verify_chain.py
 [PASS] artifact_root matches (f15de0a41060e01b...)
 CHAIN INTACT
 
-Replication complete: figures regenerated byte-identically, every published number
-tied to the frozen data, provenance verified.
+Replication complete: figures regenerated byte-identically, selected published
+numbers tied to the frozen data, provenance verified.
 ```
 
-Sem rede, sem biblioteca de gráficos, menos de um minuto. O `run_all.py` roda os `tests/` do relatório; os testes das
+Depois da instalação, não precisa de rede nem de biblioteca de gráficos e leva menos de um minuto. O `run_all.py` roda os `tests/` do relatório; os testes das
 imagens rodam com `python -m pytest assets/brand`.
 
 ## Resultados (2026-08-25)
@@ -131,15 +118,25 @@ imagens rodam com `python -m pytest assets/brand`.
 | `Jakob` | 200 | 69.877 | `bbf0281…f47946` | 0 |
 | `priônica` | 200 | 69.877 | `bbf0281…f47946` | 0 |
 
-As três colunas do corpo não variam; a última varia. Esse contraste é o defeito 2. O defeito 1 é a cadeia de
+As três colunas da busca pública não variam; a última varia. Esse contraste é o defeito 2. O defeito 1 é a cadeia de
 cinco elos medidos entre a caixa de busca e o aviso de segurança:
 
 ![Os cinco elos medidos entre a caixa de busca do registro e um aviso de segurança do navegador](output/figures/fig1-defect1-chain-pt.svg)
 
+## Depois do relatório
+
+**Estado na última medição (2026-09-04).** O defeito 1 tinha reparo conhecido: a verificação de nome de host do
+`www` foi bem-sucedida em 2026-09-04, e o registro de transparência de certificados lista um certificado válido desde
+2026-08-25 (os dois registros não trazem um número de série em comum). O defeito 2 seguia valendo (seis termos, um corpo de
+71.162 bytes). O recall não foi medido de novo.
+
+**O registro em 2026-12-22 (observado pelo autor depois deste relatório; nenhuma captura é distribuída).** Este relatório descreve o que foi medido em 2026-08-25 (e o estado do reparo em 2026-09-04). Visto num navegador real em 2026-12-22, 18:06-18:07 (GMT-3): o endereço que o relatório mediu (`/search/query/simple`) responde "404 Page Not Found"; uma página nova, `/busca`, filtra (`dengue` cerca de 35-36 resultados, `diabetes` cerca de 1.820, `Creutzfeldt` nenhum). Para `dengue` o endpoint de dados tinha **18** ensaios (os 17 de agosto mais RBR-10zsdjr9) e a página nova achou **17 dos 18**; dos 17 deste relatório achou 16 (a página antiga achava 14). O que faltou, RBR-5vpyh4, é um ensaio de Covid-19 cuja página não contém a palavra "dengue"; buscando pelo código ele aparece. Um termo, um dia, contagens aproximadas (do Google). A cobertura em outros termos não foi medida; esta nota não diz o que mudou, por quê nem quando, e não chama o defeito 2 de consertado.
+
+**Ordem dos fatos em torno do relatório (UTC; registro do autor, não uma medição).** Em 2026-08-25, às 20:05, o autor avisou o registro e o Serviço de Informação ao Cidadão (SIC) da Fiocruz dos problemas, antes de publicar. Às 22:54:08 passou a valer o certificado novo, que cobre o host `www` (já registrado no §5.1 do relatório). Às 23:29 a coordenação do registro respondeu, agradecendo o aviso e dizendo que, por precaução, retirou a busca pelo Google da página enquanto a equipe técnica investigava o problema relatado. Em 2026-09-04 a nova medição encontrou o certificado consertado e o endereço antigo de busca ainda respondendo; em 2026-12-22 o endereço antigo responde 404 e a página nova `/busca` achou 17 dos 18 ensaios de `dengue` (parágrafo anterior). **O que se pode afirmar:** por declaração do próprio registro, a retirada preventiva foi feita por causa do problema relatado, e o registro respondeu em cerca de três horas e meia, o que merece reconhecimento. **O que não se pode afirmar:** que o relatório causou o certificado novo ou a página `/busca` de hoje; só se conhece a ordem das datas. A mensagem está com o autor e não é distribuída neste pacote.
+
 ## O que se afirma e o que não
 
-**Afirma-se.** Três propriedades observáveis de um sistema público em datas declaradas, cada uma medida por um
-instrumento publicado (a enumeração no navegador que sustenta o recall foi feita à mão), a maioria por duas rotas, e subordinadas a uma observação: a página de busca pública é um
+**Afirma-se.** Três propriedades observáveis de um sistema público em datas declaradas, medidas com scripts publicados e, no recall e no aviso do navegador, à mão num navegador, e subordinadas a uma observação: a página de busca pública é um
 elemento de busca do lado do cliente que devolveu a mesma página para consultas diferentes.
 
 **Não se afirma.** Nenhuma intenção, negligência ou culpa. Não que os dados cadastrados no ReBEC estejam incompletos: o
@@ -158,7 +155,7 @@ os payloads comprimidos originais do Wayback. Ver [`REPRODUCIBILITY.md`](REPRODU
 ## Integridade
 
 ```bash
-python scripts/verify_chain.py     # saída 0 = íntegra, saída 1 = um byte selado mudou
+python scripts/verify_chain.py     # saída 0 = a raiz confere, saída 1 = não confere ou falta o selo
 ```
 
 ```text
@@ -167,7 +164,7 @@ artifact_root = f15de0a41060e01b9a90c6588c1dea36ad62fee9606b76535bfd9cb249f0bf2e
 
 Uma cadeia SHA-256 de Merkle por estágio, dobrada da esquerda para a direita, sobre código, capturas, resultados
 selados, figuras e os manuscritos. A raiz independe do ambiente, então qualquer revisor recalcula o mesmo valor; as
-figuras entram nela e são regeneradas de forma idêntica, byte a byte ([um teste garante](tests/test_determinism.py)). A cadeia é pública e
+figuras entram nela e são regeneradas de forma idêntica, byte a byte ([um teste](tests/test_determinism.py) compara os bytes antes e depois de uma nova execução). A cadeia é pública e
 pode ser refeita após uma mudança: mostra consistência com uma raiz publicada, não ausência de alteração desde a
 captura.
 
@@ -176,13 +173,13 @@ captura.
 ```text
 code/            os instrumentos publicados e o controle de qualidade
 scripts/         cadeia de proveniência: construir, verificar, utilitários de hash
-tests/           todo número publicado como asserção; determinismo das figuras
-assets/brand/    as imagens desta página, desenhadas a partir dos JSONs selados, e seus 6 testes
+tests/           números publicados selecionados como asserções; determinismo das figuras
+assets/brand/    as imagens desta página, desenhadas a partir dos JSONs selados (a contagem de reparos é posta à mão), e seus 7 testes
 assets/demo/     as gravações de terminal (roteiros vhs e GIFs)
 data/raw/        capturas congeladas: cse.js, contrato da API, um acerto da API, corpos do Wayback
 data/derived/    conjuntos consolidados de identificadores: registros de medição, não refeitos a partir das capturas
 output/          JSONs de medição selados e figures/
-docs/paper/      as duas edições, a calibração congelada antes da pontuação, a auditoria
+docs/paper/      as duas edições, a calibração congelada antes da pontuação, a auditoria de setembro
 docs/evidence/   o registro do uso do navegador, a linha do tempo do arquivo, o primeiro enquadramento superado
 docs/adr/        registros de decisão de arquitetura
 PROVENANCE.json  o selo
@@ -194,7 +191,8 @@ PROVENANCE.json  o selo
 mestrando em Inteligência Artificial, American Global Tech University.
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-informational)](https://ulissesflores.com)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-informational)](https://ulissesflores.com) ·
+[Página deste repositório](https://ulissesflores.com/repositorios/rebec-search-fidelity)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational)](http://lattes.cnpq.br/6905246706890561)
 
 Sem financiamento. Sem conflitos de interesse. Nenhuma relação de qualquer tipo com o ReBEC, a Fiocruz ou o Google.
@@ -204,7 +202,7 @@ Sem financiamento. Sem conflitos de interesse. Nenhuma relação de qualquer tip
 Cite o **DOI do conceito** [`10.5281/zenodo.22102596`](https://doi.org/10.5281/zenodo.22102596) para se referir ao
 trabalho como tal, e o **DOI da versão** da publicação que você de fato leu para se referir aos bytes exatos; cada
 versão tem o seu, listado no registro do conceito (a 1.0.0 é `10.5281/zenodo.22102597`). O `artifact_root` acima
-cobre os arquivos selados dessa versão.
+identifica os arquivos corrigidos desta árvore; o depósito 1.1.1 tem a raiz `f8cfa7b1…`.
 
 ```bibtex
 @misc{flores2026rebec,
@@ -213,8 +211,7 @@ cobre os arquivos selados dessa versão.
             in the public search of {ReBEC}},
   year   = {2026},
   doi    = {10.5281/zenodo.22102596},
-  note   = {Version 1.1.1. artifact\_root
-            f15de0a41060e01b9a90c6588c1dea36ad62fee9606b76535bfd9cb249f0bf2e}
+  note   = {Version 1.1.1}
 }
 ```
 
