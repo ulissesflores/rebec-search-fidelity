@@ -19,9 +19,6 @@
 
 </div>
 
-> [!NOTE]
-> **Errata, 2026-12-22.** Three of the measuring scripts could report a verdict they had not measured (a blocked search read as "repaired", any certificate failure read as "does not cover the host"). The published numbers do not change; the corrected scripts, the rebuilt seal and the open items are in [`ERRATA.md`](ERRATA.md).
-
 > [!IMPORTANT]
 > **Result, as dated observations.** On **2026-08-25** (UTC): **(1)** the search box on the registry's home page sent
 > the visitor to a hostname that the TLS certificate then served did not cover, so current Chrome ended on a security
@@ -224,3 +221,7 @@ Machine-readable metadata: [`CITATION.cff`](CITATION.cff), [`codemeta.json`](cod
 
 Code Apache-2.0 · paper, figures and documentation CC-BY-4.0 · see [`NOTICE`](NOTICE) for the split and for the status
 of the third-party captures redistributed as evidence.
+
+## Correction note
+
+**2026-12-22.** Three measuring scripts could report a verdict they had not measured (a blocked search read as "repaired", any certificate failure read as "does not cover the host"). The published numbers do not change. Corrected scripts, rebuilt seal and open items: [`ERRATA.md`](ERRATA.md).
